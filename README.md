@@ -212,6 +212,7 @@ order does not matter; field **names** must match exactly.
 | usbutils | tools | 1:017-3build1 | — |
 | vim-tiny | tools | 2:9.1.0016-1ubuntu7.20 | ncurses-base |
 | wget | tools | 1.21.4-1ubuntu4.5 | — |
+| wine | tools | 9.0~repack-4build3-copper1 | — |
 | xarchiver | tools | 1:0.5.4.22-1build2 | — |
 | xfce4-notifyd | tools | 0.9.4-1 | — |
 | xfce4-screenshooter | tools | 1.10.5-1build1 | — |
@@ -630,6 +631,69 @@ Verified the same way as the other deb batches: every `NEEDED` entry resolves
 documented drop), the tarballs carry no absolute or `..` paths, and each
 `sha256` is of the bytes actually uploaded. Not boot-tested on a running
 image.
+
+### The tenth batch: wine
+
+One package, and the largest by install size: `wine` 9.0 (`9.0~repack-4build3`,
+noble universe). It is both halves, not just the 64-bit one:
+
+| what | where |
+| --- | --- |
+| `wine`, `winecfg`, `wineboot`, `wineconsole`, `winedbg`, `winefile`, `winepath`, `regedit`, `regsvr32`, `msiexec`, `wineserver` | `usr/bin` |
+| 64-bit runtime, Windows DLLs and the `x86_64-unix` modules | `usr/lib/x86_64-linux-gnu/wine` |
+| 32-bit runtime, Windows DLLs and the `i386-unix` modules | `usr/lib/i386-linux-gnu/wine` |
+| Wine's own fonts (Liberation substitutes, the fixed/vga faces) | `usr/share/wine/fonts` |
+| binfmt registration for `.exe` | `usr/lib/binfmt.d/wine.conf` |
+
+The closure is 243 noble debs across **both architectures**, resolved with the
+same empty-dpkg-status rule as every other batch: `wine`, `wine64`, `wine32`,
+`wine-binfmt`, `fonts-wine`, `libwine` (amd64 *and* i386) and everything they
+link against. 32-bit matters here in a way it does not for the rest of the repo:
+a large share of Windows software is still i386, and a wine that cannot start a
+32-bit `.exe` is the half of wine people notice. That is why the payload carries
+an i386 glibc, an i386 loader and the i386 side of `libwine` — and why it is
+492 MB compressed, ~1.4 GB installed.
+
+Three hand-fixes on top of the deb trees, all of them the same rule this repo
+has hit before:
+
+- **The command names.** Debian creates `/usr/bin/wine`, `winecfg`, `wineboot`
+  and the rest with `update-alternatives` in `postinst`, which never runs under
+  `dpkg-deb -x`. The debs ship only the `*-stable` names. The payload adds the
+  plain names as relative symlinks (`usr/bin/wine -> wine-stable`), because the
+  names a person types are the package.
+- **The 32-bit loader.** Every i386 ELF hard-codes `/lib/ld-linux.so.2`. Noble's
+  `libc6:i386` installs the loader at `usr/lib/i386-linux-gnu/ld-linux.so.2` and
+  relies on the merged-usr `/lib` symlink; the image's `/lib` is a real
+  directory (busybox and the musl loader live there). The payload therefore
+  ships `lib/ld-linux.so.2 -> ../usr/lib/i386-linux-gnu/ld-linux.so.2`.
+- **What is not shipped.** `/etc` and `/var` are dropped: PAM, fontconfig,
+  `ld.so.conf` and apt belong to the running image, and the closure only has
+  noble defaults for them. So are the base-system programs the empty-status
+  resolve drags in (`passwd`, `chage`, `gpasswd`, `debconf` and friends) — their
+  libraries stay, because the closure genuinely links them, but nothing in a
+  wine install should overwrite the image's own `passwd`. Docs, man pages,
+  locales and desktop icons are stripped too.
+
+Footprint is the honest caveat: ~1.4 GB installed. The live image's writable
+overlay is a tmpfs capped at half of RAM, so this needs roughly 2 GB free — an
+8 GB machine, or a persisted install. On a 4 GB live session `ingot install
+wine` can fill the overlay. The 32-bit half is what makes it that size; a
+64-bit-only payload could be about half, and is the fallback if the footprint
+turns out to matter more than running 32-bit installers.
+
+`wine-binfmt`'s `usr/lib/binfmt.d/wine.conf` is in the payload, but
+`systemd-binfmt.service` reads that directory at boot, so running `./setup.exe`
+by name starts working on the next boot; `wine setup.exe` works immediately.
+Wine's mono and gecko are **not** bundled (they are separate downloads upstream,
+not noble packages), so a .NET application will ask to fetch mono on first run.
+
+Verified from the extracted tree through the payload's own loaders — the 64-bit
+loader for `wine64 --version` and the 32-bit loader for `wine --version`, both of
+which print `wine-9.0 (Ubuntu 9.0~repack-4build3)`, every `NEEDED` entry of both
+stubs resolving inside the payload. The tarball carries no absolute or `..`
+paths and its `sha256` is of the bytes actually uploaded. Not boot-tested on a
+running Copper image.
 
 ## Deliberately not packaged
 

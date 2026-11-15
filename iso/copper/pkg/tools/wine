@@ -1,0 +1,9 @@
+{
+  "name": "wine",
+  "version": "9.0~repack-4build3-copper1",
+  "category": "tools",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/wine-9.0.repack-4build3-copper1.tar.gz",
+  "size": 492470833,
+  "sha256": "aa7efb847bacaedf4bcca818c4a7e9538370f6e467143ebff8076e7c486c810d",
+  "depends": []
+}

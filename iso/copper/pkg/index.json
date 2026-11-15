@@ -104,6 +104,7 @@
   "vim-tiny": "tools",
   "wget": "tools",
   "whois": "network",
+  "wine": "tools",
   "wireguard-tools": "network",
   "xarchiver": "tools",
   "xfce4-notifyd": "tools",
