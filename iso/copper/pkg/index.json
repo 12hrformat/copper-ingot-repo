@@ -101,6 +101,7 @@
   "tumbler": "tools",
   "unzip": "tools",
   "usbutils": "tools",
+  "vim": "tools",
   "vim-tiny": "tools",
   "wget": "tools",
   "whois": "network",

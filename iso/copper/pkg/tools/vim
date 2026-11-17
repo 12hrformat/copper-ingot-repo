@@ -1,0 +1,9 @@
+{
+  "name": "vim",
+  "version": "2:9.1.0016-1ubuntu7.20",
+  "category": "tools",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/vim-2_9.1.0016-1ubuntu7.20.tar.gz",
+  "sha256": "adf59525a3d8b1e82de2c7036746a8e927e0545d7c1a2fe5fe77130cd0c8851f",
+  "size": 32446635,
+  "depends": ["ncurses-base"]
+}

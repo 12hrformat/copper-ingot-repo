@@ -210,6 +210,7 @@ order does not matter; field **names** must match exactly.
 | tumbler | tools | 4.18.1-1.1build4 | — |
 | unzip | tools | 6.0-28ubuntu4.1 | — |
 | usbutils | tools | 1:017-3build1 | — |
+| vim | tools | 2:9.1.0016-1ubuntu7.20 | ncurses-base |
 | vim-tiny | tools | 2:9.1.0016-1ubuntu7.20 | ncurses-base |
 | wget | tools | 1.21.4-1ubuntu4.5 | — |
 | wine | tools | 9.0~repack-4build3-copper1 | — |
@@ -293,6 +294,7 @@ their command name in exactly that script with `update-alternatives`:
 | netcat-openbsd | `bin/nc.openbsd` | `nc` | `bin/nc`, `bin/netcat` |
 | figlet | `usr/bin/figlet-figlet` | `figlet` | `usr/bin/figlet` |
 | traceroute | `usr/bin/traceroute.db` | `traceroute` | `usr/bin/traceroute`, `usr/bin/traceroute6` |
+| vim | `usr/bin/vim.basic` | `vi`, `vim`, `view`, `rvim`, `rview`, `ex`, `editor`, `vimdiff` | the eight matching `usr/bin` links |
 | vim-tiny | `usr/bin/vim.tiny` | `vi`, `vim` | `usr/bin/vi`, `usr/bin/vim` |
 
 `sl` (`usr/games/sl`) and `john` (`usr/sbin/john`) also gain a `usr/bin`
