@@ -605,12 +605,13 @@ Two packages, both desktop finishing moves:
 | cava | tools | `cava` — the terminal audio visualizer |
 | code | tools | `code`, `code-tunnel` — VS Code |
 
-`cava` is the noble `0.7.4-1build2` deb, its whole tree: the binary, the example
-config and the `cava.psf` console font it ships. Every `NEEDED` entry of the
-binary — ALSA, pulse-simple, fftw3, ncursesw, iniparser, libc — is already on
-the image, because the gui stage's glibc/GTK stack carries those sonames, and
-terminfo lives under `/usr/share/terminfo` on the image too. So the payload is
-the deb tree alone and `depends` is empty.
+`cava` is the noble `0.7.4-1build2` deb tree — the binary, the example config
+and the `cava.psf` console font — rebuilt as `0.7.4-1copper1` with upstream's
+two-line PulseAudio fix: the shipped `0.7.4` freed the main loop before it had
+stopped and segfaulted on open. The rebuild bundles iniparser, so the binary's
+`NEEDED` entries are ALSA, pulse-simple, pulse, fftw3, ncursesw, tinfo and libc,
+all already on the image; terminfo lives under `/usr/share/terminfo` too. The
+payload is still the deb tree alone with an empty `depends`.
 
 `code` is Microsoft's `1.145.2` deb (the one from their apt repo, not the
 tarball). The deb unpacks everything under `usr/share/code` and creates
