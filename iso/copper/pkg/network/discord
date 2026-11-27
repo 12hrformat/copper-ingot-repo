@@ -1,9 +1,9 @@
 {
   "name": "discord",
-  "version": "1.0.161-copper2",
+  "version": "1.0.161-copper3",
   "category": "network",
-  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/discord-1.0.161-copper2.tar.gz",
-  "sha256": "6f10bc7a23b336fd2ab8253d9b1b3dcb40b76bf7d8ffa09265ede5b459adb8ea",
-  "size": 2179329,
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/discord-1.0.161-copper3.tar.gz",
+  "sha256": "dd40b4167431d812361e5d2bd4c3727dc309e4ce10bfb04bf9b218108849c7d8",
+  "size": 2180045,
   "depends": []
 }
