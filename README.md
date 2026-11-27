@@ -125,7 +125,7 @@ order does not matter; field **names** must match exactly.
 | ncurses-base | libs | 6.4+20240113-1ubuntu2.2 | — |
 | zlib1g | libs | 1:1.3.dfsg-3.1ubuntu2.2 | — |
 | bind9-dnsutils | network | 1:9.18.39-0ubuntu0.24.04.8 | — |
-| discord | network | 1.0.161 | — |
+| discord | network | 1.0.161-copper2 | — |
 | iperf3 | network | 3.16-1build2 | — |
 | iproute2 | network | 6.1.0-1ubuntu6.4 | — |
 | mtr-tiny | network | 0.95-1.1ubuntu0.1 | — |
@@ -234,16 +234,19 @@ All payloads are x86_64 Linux (glibc). They come from two build styles:
   [Old-Man-Programmer/tree](https://github.com/Old-Man-Programmer/tree),
   stripped, and staged with `tar -czf out.tar.gz -C <staging> usr`.
 - **Ubuntu 24.04 (noble) debs** (the larger set added later — `firefox`,
-  `discord`, the desktop apps, the CLI tools and the `libs/*` packages):
-  unpacked from noble `.deb`s and bundled with each package's **full dependency
-  closure**, so a single payload already carries everything it needs. `discord`
-  and `fastfetch` are packaged from the vendor `.deb`, since neither is in any
-  apt repo. `discord` is also the one hand-patched payload: its vendor launcher
-  gets `--no-sandbox` on its two `exec` lines, because the Chromium sandbox
-  helper it insists on is unpacked into the user's own `$XDG_CONFIG_HOME` and
-  can never be root-owned and setuid. The asset is
-  `discord-1.0.161-copper1.tar.gz`; the reasoning is bug 43 in the copperlinux
-  repository's `BUGS.md`.
+  the desktop apps, the CLI tools and the `libs/*` packages): unpacked from
+  noble `.deb`s and bundled with each package's **full dependency closure**, so
+  a single payload already carries everything it needs. `fastfetch` is packaged
+  from the vendor `.deb`, since it is in no apt repo.
+- **Discord** is the exception. Its vendor launcher gets `--no-sandbox` on its
+  two `exec` lines, because the Chromium sandbox helper it insists on is
+  unpacked into the user's own `$XDG_CONFIG_HOME` and can never be root-owned
+  and setuid. The payload carries only that launcher, the updater bootstrapper
+  and the desktop files: the real app downloads itself on first run, and the
+  bootstrapper's few library needs are already in the base image. The old full
+  closure overwrote `/etc/fonts` and `/etc/gtk-3.0` on install, so it is gone.
+  The asset is `discord-1.0.161-copper2.tar.gz`; the reasoning is bug 43 in the
+  copperlinux repository's `BUGS.md`.
 
 Because the deb-based payloads bundle their closure, `depends` is mostly empty
 for them — the libraries are already inside the tarball. There are three
