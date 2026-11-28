@@ -242,13 +242,14 @@ All payloads are x86_64 Linux (glibc). They come from two build styles:
 - **Discord** is the exception. Its vendor launcher gets `--no-sandbox` on its
   two `exec` lines, because the Chromium sandbox helper it insists on is
   unpacked into the user's own `$XDG_CONFIG_HOME` and can never be root-owned
-  and setuid. It also forces `--ozone-platform=x11 --disable-gpu`: Discord's
-  renderer was crashing under Xwayland on Copper's VMware desktop. The payload
+  and setuid. It no longer hardcodes an ozone backend: a Wayland session gets
+  `--ozone-platform=wayland` with GPU acceleration left alone, while XFCE keeps
+  `--ozone-platform=x11 --disable-gpu` for the old Xwayland crash. The payload
   carries only that launcher, the updater bootstrapper and the desktop files:
   the real app downloads itself on first run, and the bootstrapper's few library
   needs are already in the base image. The old full closure overwrote
   `/etc/fonts` and `/etc/gtk-3.0` on install, so it is gone. The asset is
-  `discord-1.0.161-copper3.tar.gz`; the reasoning is bug 43 in the copperlinux
+  `discord-1.0.161-copper4.tar.gz`; the reasoning is bug 43 in the copperlinux
   repository's `BUGS.md`.
 
 Because the deb-based payloads bundle their closure, `depends` is mostly empty
