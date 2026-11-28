@@ -722,7 +722,7 @@ and does not gain a second bootloader from this payload.
 | `grub-mkconfig_lib`, unicode map, default config source | `usr/share/grub` |
 | Config snippets and `GRUB_DEFAULT`/`GRUB_TIMEOUT` defaults | `etc/grub.d`, `etc/default/grub` |
 
-Both firmware paths are in the same 20.7 MB payload: `grub-install` can write
+Both firmware paths are in the same 20.8 MB payload: `grub-install` can write
 an `i386-pc` MBR core image or register an EFI boot entry, and `update-grub`
 can then generate `grub.cfg` with the staged scripts. The signed EFI binaries
 and shim are shipped alongside the unsigned ones, so Secure Boot does not need
@@ -742,9 +742,9 @@ reports the expected `2.12-1ubuntu7` / `gettext 0.21` version, `grub-mkimage`
 built a BIOS core image from the payload's `i386-pc` modules and a PE32+ EFI
 application from its `x86_64-efi` modules, `grub-editenv` created and read back
 an env block, and every executable config script passed `sh -n`. The tarball
-has no absolute paths, no `..` segments and no absolute symlink targets, and
-its `sha256` is of the bytes actually uploaded. It has not been boot-tested on
-a running Copper image.
+has no absolute paths, no `..` segments and no absolute symlink targets; every
+entry is `root:root` with no world-writable modes, and its `sha256` is of the
+bytes actually uploaded. It has not been boot-tested on a running Copper image.
 
 ## Deliberately not packaged
 
