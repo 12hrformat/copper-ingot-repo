@@ -1,0 +1,9 @@
+{
+  "name": "grub",
+  "version": "2.12-1ubuntu7-copper1",
+  "category": "tools",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/grub-2.12-1ubuntu7-copper1.tar.gz",
+  "size": 20733272,
+  "sha256": "93ea91880516b19710bbe5aa153565eeaa6ded0b7228c30fc85f078d4c2b99a7",
+  "depends": []
+}

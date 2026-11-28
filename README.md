@@ -168,6 +168,7 @@ order does not matter; field **names** must match exactly.
 | git-delta | tools | 0.16.5-5 | — |
 | glib-compile-schemas | tools | 2.90.0-1 | — |
 | gsettings | tools | 2.90.0-2 | — |
+| grub | tools | 2.12-1ubuntu7-copper1 | — |
 | htop | tools | 3.3.0-4build1 | ncurses-base |
 | hyperfine | tools | 1.18.0-2build1 | — |
 | jq | tools | 1.7.1-3ubuntu0.24.04.2 | — |
@@ -702,6 +703,48 @@ which print `wine-9.0 (Ubuntu 9.0~repack-4build3)`, every `NEEDED` entry of both
 stubs resolving inside the payload. The tarball carries no absolute or `..`
 paths and its `sha256` is of the bytes actually uploaded. Not boot-tested on a
 running Copper image.
+
+### The eleventh batch: grub
+
+One package, and the first one here that installs a bootloader rather than a
+program you launch from a shell: `grub` 2.12 (`2.12-1ubuntu7-copper1`). It is for
+a system Copper has been installed onto; the live ISO keeps its own boot path
+and does not gain a second bootloader from this payload.
+
+| what | where |
+| --- | --- |
+| `grub-install`, `grub-mkconfig`, `update-grub`, `update-grub2`, `grub-probe` | `usr/sbin` |
+| `grub-editenv`, `grub-mkimage`, `grub-mkpasswd-pbkdf2`, `grub-mkrelpath`, `grub-file`, `grub-fstest`, `grub-mount`, and the rest | `usr/bin` |
+| BIOS modules, including `i386-pc/boot_hybrid.img` | `usr/lib/grub/i386-pc` |
+| UEFI modules, kernel and monolithic `grubx64.efi` | `usr/lib/grub/x86_64-efi` |
+| Canonical-signed `grubx64.efi.signed`, `gcdx64.efi.signed`, `grubnetx64.efi.signed` | `usr/lib/grub/x86_64-efi-signed` |
+| Shim (`shimx64.efi.signed.latest`, MokManager) | `usr/lib/shim` |
+| `grub-mkconfig_lib`, unicode map, default config source | `usr/share/grub` |
+| Config snippets and `GRUB_DEFAULT`/`GRUB_TIMEOUT` defaults | `etc/grub.d`, `etc/default/grub` |
+
+Both firmware paths are in the same 20.7 MB payload: `grub-install` can write
+an `i386-pc` MBR core image or register an EFI boot entry, and `update-grub`
+can then generate `grub.cfg` with the staged scripts. The signed EFI binaries
+and shim are shipped alongside the unsigned ones, so Secure Boot does not need
+a second download. Because ingot never runs maintainer scripts, the payload
+places `/etc/default/grub` and `/etc/grub.d` directly — Ubuntu installs those
+through `ucf`, which would otherwise leave an installed GRUB with nothing to
+run.
+
+The closure is the grub stack's own libraries (lzma, devmapper, efivar,
+efiboot, freetype, fuse3, selinux, udev, pcre2, cap, brotli, bz2, png and zlib)
+plus `gettext`. It deliberately does **not** duplicate glibc or the dynamic
+loader: those come from the running image, so a libc update does not have to
+wait for a GRUB payload to catch up. `depends` is empty for the same reason.
+
+Verified from the extracted tree with the payload's own loader: every ELF
+reports the expected `2.12-1ubuntu7` / `gettext 0.21` version, `grub-mkimage`
+built a BIOS core image from the payload's `i386-pc` modules and a PE32+ EFI
+application from its `x86_64-efi` modules, `grub-editenv` created and read back
+an env block, and every executable config script passed `sh -n`. The tarball
+has no absolute paths, no `..` segments and no absolute symlink targets, and
+its `sha256` is of the bytes actually uploaded. It has not been boot-tested on
+a running Copper image.
 
 ## Deliberately not packaged
 
