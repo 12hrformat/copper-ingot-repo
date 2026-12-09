@@ -1,0 +1,438 @@
+name: Ingot package intake
+
+on:
+  workflow_dispatch:
+    inputs:
+      priority:
+        description: Popularity tier to build (P1 is the most popular)
+        type: choice
+        required: true
+        default: p1
+        options:
+          - p1
+          - p2
+          - p3
+          - p4
+          - p5
+          - all
+      max_packages:
+        description: Maximum new packages to bundle (0 means no limit; start small)
+        type: string
+        required: true
+        default: "25"
+      include_existing:
+        description: Rebuild packages already present in the Ingot index
+        type: boolean
+        required: true
+        default: false
+  schedule:
+    # Weekly P1 intake. Scheduled runs intentionally stay small for review.
+    - cron: "17 3 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ingot-package-intake
+  cancel-in-progress: false
+
+jobs:
+  build-intake:
+    name: Build ranked package bundles
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      DEBIAN_FRONTEND: noninteractive
+
+    steps:
+      - name: Check out the Ingot repository
+        uses: actions/checkout@v4
+
+      - name: Refresh Ubuntu Noble package indexes
+        run: |
+          set -euo pipefail
+          . /etc/os-release
+          if [ "${VERSION_CODENAME:-}" != "noble" ]; then
+            echo "This intake workflow is pinned to Ubuntu 24.04 (noble); got ${VERSION_CODENAME:-unknown}." >&2
+            exit 1
+          fi
+          sudo apt-get update
+          apt-cache dumpavail > /tmp/ingot-apt-available
+
+      - name: Download package popularity data
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --retry-delay 2 \
+            https://popcon.debian.org/by_vote.gz \
+            --output /tmp/ingot-popcon-by-vote.gz
+          gzip --test /tmp/ingot-popcon-by-vote.gz
+          gzip --decompress --stdout /tmp/ingot-popcon-by-vote.gz \
+            > /tmp/ingot-popcon-by-vote.txt
+
+      - name: Select packages by popularity tier
+        env:
+          PRIORITY_INPUT: ${{ inputs.priority || 'p1' }}
+          MAX_PACKAGES_INPUT: ${{ inputs.max_packages || '25' }}
+          INCLUDE_EXISTING_INPUT: ${{ inputs.include_existing || 'false' }}
+        run: |
+          set -euo pipefail
+          priority="$PRIORITY_INPUT"
+          max_packages="$MAX_PACKAGES_INPUT"
+          include_existing="$INCLUDE_EXISTING_INPUT"
+
+          # Scheduled runs are intentionally conservative: only the first tier,
+          # at most ten packages, and never rebuild already-indexed entries.
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            priority="p1"
+            max_packages="10"
+            include_existing="false"
+          fi
+
+          case "$priority" in p1|p2|p3|p4|p5|all) ;; *) echo "Invalid priority: $priority" >&2; exit 2 ;; esac
+          case "$max_packages" in ''|*[!0-9]*) echo "max_packages must be a non-negative integer" >&2; exit 2 ;; esac
+
+          export PRIORITY="$priority"
+          export MAX_PACKAGES="$max_packages"
+          export INCLUDE_EXISTING="$include_existing"
+
+          python3 - <<'PY'
+          import email.parser
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          apt_text = Path('/tmp/ingot-apt-available').read_text(encoding='utf-8', errors='replace')
+          popcon_text = Path('/tmp/ingot-popcon-by-vote.txt').read_text(encoding='utf-8', errors='replace')
+          parser = email.parser.Parser()
+
+          # Debian/Ubuntu PopCon's by_vote file is sorted by regular-use votes.
+          # A row starts: rank package installed vote old recent no-files ...
+          popularity = {}
+          for line in popcon_text.splitlines():
+              fields = line.split()
+              if len(fields) < 7 or not fields[0].isdigit():
+                  continue
+              name = fields[1].split(':', 1)[0]
+              try:
+                  votes = int(fields[3])
+              except ValueError:
+                  continue
+              popularity[name] = max(votes, popularity.get(name, 0))
+
+          if not popularity:
+              raise SystemExit('Could not parse PopCon by_vote data; refusing to assign fake priorities.')
+
+          index_path = Path('iso/copper/pkg/index.json')
+          try:
+              existing = set(json.loads(index_path.read_text(encoding='utf-8')))
+          except FileNotFoundError:
+              existing = set()
+
+          include_existing = os.environ['INCLUDE_EXISTING'].lower() == 'true'
+          priority_filter = os.environ['PRIORITY'].lower()
+          limit = int(os.environ['MAX_PACKAGES'])
+
+          candidates = {}
+          for block in re.split(r'\n\s*\n', apt_text.strip()):
+              if not block.strip():
+                  continue
+              msg = parser.parsestr(block)
+              name = (msg.get('Package') or '').strip()
+              version = (msg.get('Version') or '').strip()
+              arch = (msg.get('Architecture') or '').strip()
+              section = (msg.get('Section') or 'utils').strip().split('/')[-1]
+              pkg_priority = (msg.get('Priority') or 'optional').strip().lower()
+              essential = (msg.get('Essential') or 'no').strip().lower() == 'yes'
+
+              if not name or not version or arch not in ('amd64', 'all'):
+                  continue
+              # Do not ingest the OS's core packages, kernel images/modules,
+              # installer components, debug symbols or virtual/metapackages.
+              if essential or pkg_priority in ('required', 'important'):
+                  continue
+              if section in ('kernel', 'metapackages', 'oldlibs', 'debug', 'debian-installer'):
+                  continue
+              if name.startswith(('linux-image-', 'linux-modules-', 'linux-headers-', 'linux-signed-')):
+                  continue
+              if name in existing and not include_existing:
+                  continue
+
+              # Prefer the repository's existing category names so generated
+              # package pages can be copied into the current layout.
+              if section in ('libs', 'libdevel'):
+                  category = 'libs'
+              elif section in ('fonts',):
+                  category = 'fonts'
+              elif section in ('net', 'network'):
+                  category = 'network'
+              elif section in ('x11', 'gnome', 'kde', 'graphics', 'sound', 'video', 'games', 'education'):
+                  category = 'desktop'
+              else:
+                  category = 'tools'
+
+              item = {
+                  'name': name,
+                  'version': version,
+                  'architecture': arch,
+                  'section': section,
+                  'priority': pkg_priority,
+                  'category': category,
+                  'description': (msg.get('Description') or '').splitlines()[0][:300],
+                  'popcon_vote': int(popularity.get(name, 0)),
+              }
+              # apt-cache can emit multiple stanzas; keep the first candidate version.
+              candidates.setdefault(name, item)
+
+          ranked = sorted(
+              (item for item in candidates.values() if item['popcon_vote'] > 0),
+              key=lambda item: (-item['popcon_vote'], item['name'])
+          )
+          total_ranked = len(ranked)
+          for index, item in enumerate(ranked):
+              tier_number = min(5, (index * 5 // max(1, total_ranked)) + 1)
+              item['tier'] = f'p{tier_number}'
+          for item in candidates.values():
+              item.setdefault('tier', 'p5')
+
+          tier_order = {f'p{i}': i for i in range(1, 6)}
+          ordered = sorted(
+              candidates.values(),
+              key=lambda item: (tier_order[item['tier']], -item['popcon_vote'], item['name'])
+          )
+          if priority_filter != 'all':
+              ordered = [item for item in ordered if item['tier'] == priority_filter]
+          if limit > 0:
+              ordered = ordered[:limit]
+          if not ordered:
+              raise SystemExit(f'No packages selected for {priority_filter}. Check the index, tier and filters.')
+
+          Path('out').mkdir(exist_ok=True)
+          Path('out/queue.json').write_text(
+              json.dumps({
+                  'source_distribution': 'Ubuntu 24.04 noble',
+                  'architecture': 'amd64',
+                  'popularity_source': 'Debian Popularity Contest by_vote (regular-use votes; proxy, not download counts)',
+                  'priority_tiers': 'equal quintiles among candidate packages with a non-zero PopCon vote; unranked packages are P5',
+                  'selected_priority': priority_filter,
+                  'selected_count': len(ordered),
+                  'packages': ordered,
+              }, indent=2) + '\n',
+              encoding='utf-8'
+          )
+
+          print(f'APT candidates not already indexed: {len(candidates)}')
+          print(f'Candidates with a PopCon score: {total_ranked}')
+          print(f'Selected: {len(ordered)} ({priority_filter}, limit={limit or "none"})')
+          for item in ordered:
+              print(f"{item['tier'].upper():>2} {item['popcon_vote']:>8}  {item['name']}={item['version']} [{item['category']}]")
+          PY
+
+      - name: Build one Ingot intake ZIP per selected package
+        run: |
+          set -euo pipefail
+          mkdir -p out/bundles /tmp/ingot-intake-work
+
+          python3 - <<'PY'
+          import email.parser
+          import hashlib
+          import json
+          import os
+          import re
+          import shutil
+          import subprocess
+          import tarfile
+          import zipfile
+          from pathlib import Path
+
+          queue = json.loads(Path('out/queue.json').read_text(encoding='utf-8'))['packages']
+          output = Path('out/bundles')
+          work_root = Path('/tmp/ingot-intake-work')
+          parser = email.parser.Parser()
+          failures = []
+          built = []
+
+          def run(command, *, log=None):
+              if log:
+                  with open(log, 'w', encoding='utf-8') as stream:
+                      subprocess.run(command, check=True, stdout=stream, stderr=subprocess.STDOUT)
+              else:
+                  subprocess.run(command, check=True)
+
+          def control_fields(deb):
+              raw = subprocess.check_output(['dpkg-deb', '-f', str(deb)], text=True)
+              msg = parser.parsestr(raw)
+              fields = ('Package', 'Version', 'Architecture', 'Section', 'Priority',
+                        'Essential', 'Depends', 'Pre-Depends', 'Recommends',
+                        'Suggests', 'Description', 'Maintainer', 'Homepage')
+              return {key.lower().replace('-', '_'): msg.get(key, '') for key in fields if msg.get(key) is not None}
+
+          def sha256(path):
+              digest = hashlib.sha256()
+              with open(path, 'rb') as stream:
+                  for chunk in iter(lambda: stream.read(1024 * 1024), b''):
+                      digest.update(chunk)
+              return digest.hexdigest()
+
+          for item in queue:
+              name = item['name']
+              version = item['version']
+              safe_version = re.sub(r'[^A-Za-z0-9.+_-]', '_', version)
+              stem = f'{name}-{safe_version}'
+              job = work_root / name
+              cache = job / 'archives'
+              partial = cache / 'partial'
+              status_file = job / 'empty-dpkg-status'
+              stage = job / 'rootfs'
+              bundle = job / 'bundle'
+              try:
+                  if job.exists():
+                      shutil.rmtree(job)
+                  partial.mkdir(parents=True, exist_ok=True)
+                  stage.mkdir(parents=True, exist_ok=True)
+                  bundle.mkdir(parents=True, exist_ok=True)
+                  status_file.write_text('', encoding='utf-8')
+
+                  # An empty dpkg status database makes APT resolve the whole
+                  # dependency closure instead of trusting packages preinstalled
+                  # on the GitHub runner. Recommends are deliberately excluded.
+                  apt_command = [
+                      'sudo', 'apt-get', '--yes', '--download-only', '--reinstall',
+                      '--no-install-recommends',
+                      '-o', f'Dir::State::status={status_file}',
+                      '-o', f'Dir::Cache::archives={cache}',
+                      '-o', 'APT::Keep-Downloaded-Packages=true',
+                      '-o', 'Debug::NoLocking=1',
+                      'install', f'{name}={version}',
+                  ]
+                  run(apt_command, log=job / 'apt-download.log')
+
+                  debs = sorted(cache.glob('*.deb'))
+                  if not debs:
+                      raise RuntimeError('APT completed without downloading any .deb files')
+
+                  records = []
+                  root_deb = None
+                  for deb in debs:
+                      fields = control_fields(deb)
+                      records.append({'file': deb.name, **fields})
+                      if fields.get('package') == name and fields.get('version') == version:
+                          root_deb = deb
+                  if root_deb is None:
+                      raise RuntimeError(f'Could not find the requested root package {name}={version} in the downloaded dependency closure')
+
+                  # Extract dependencies first and the requested application last.
+                  extraction_order = [deb for deb in debs if deb != root_deb] + [root_deb]
+                  source_dir = bundle / 'source-debs'
+                  controls_dir = bundle / 'control'
+                  source_dir.mkdir()
+                  controls_dir.mkdir()
+                  for deb in extraction_order:
+                      fields = control_fields(deb)
+                      pkg_name = fields.get('package') or deb.stem
+                      shutil.copy2(deb, source_dir / deb.name)
+                      run(['dpkg-deb', '-x', str(deb), str(stage)])
+                      control_target = controls_dir / f"{pkg_name}-{re.sub(r'[^A-Za-z0-9.+_-]', '_', fields.get('version', 'unknown'))}"
+                      control_target.mkdir(parents=True, exist_ok=True)
+                      run(['dpkg-deb', '-e', str(deb), str(control_target)])
+
+                  if not any(stage.iterdir()):
+                      raise RuntimeError('The extracted package closure produced an empty filesystem tree')
+
+                  payload_name = f'{stem}.tar.gz'
+                  payload_path = bundle / payload_name
+                  # Add each top-level path by its relative name. This creates
+                  # usr/bin/... rather than ./usr/bin/... and preserves symlinks
+                  # and executable mode bits for Ingot's tar safety checks.
+                  with tarfile.open(payload_path, 'w:gz', compresslevel=6) as archive:
+                      for child in sorted(stage.iterdir(), key=lambda path: path.name):
+                          archive.add(child, arcname=child.name, recursive=True)
+
+                  digest = sha256(payload_path)
+                  size = payload_path.stat().st_size
+                  release_tag_placeholder = 'REPLACE_WITH_RELEASE_TAG'
+                  package_page = {
+                      'name': name,
+                      'version': version,
+                      'category': item['category'],
+                      'url': f'https://github.com/12hrformat/copper-ingot-repo/releases/download/{release_tag_placeholder}/{payload_name}',
+                      'size': size,
+                      'sha256': digest,
+                      # The entire runtime dependency closure is inside payload.tar.gz.
+                      'depends': [],
+                  }
+                  (bundle / 'package.json').write_text(json.dumps(package_page, indent=2) + '\n', encoding='utf-8')
+
+                  intake_info = {
+                      'package': item,
+                      'payload': {'file': payload_name, 'size': size, 'sha256': digest},
+                      'dependency_closure': records,
+                      'dependency_count_including_root': len(records),
+                      'dependency_policy': 'APT Depends and Pre-Depends only; --no-install-recommends; resolved against Ubuntu noble amd64',
+                      'notes': [
+                          'This is an intake bundle for manual review, not an automatically published Ingot package.',
+                          'APT package maintainer scripts are preserved under control/ but are not executed during extraction.',
+                          'Review maintainer scripts, alternatives, triggers, conffiles, path collisions and Copper compatibility before publishing.',
+                          'package.json uses a placeholder GitHub Release tag; replace it after uploading the payload tarball.',
+                      ],
+                  }
+                  (bundle / 'intake.json').write_text(json.dumps(intake_info, indent=2) + '\n', encoding='utf-8')
+                  (bundle / 'dependencies.txt').write_text(
+                      '\n'.join(f"{record.get('package', '?')}={record.get('version', '?')} [{record.get('architecture', '?')}]" for record in sorted(records, key=lambda r: r.get('package', ''))) + '\n',
+                      encoding='utf-8'
+                  )
+                  (bundle / 'README.txt').write_text(
+                      'INGOT PACKAGE INTAKE BUNDLE\n\n'
+                      '1. Review intake.json, dependencies.txt and control/ before accepting this package.\n'
+                      '2. Upload the *.tar.gz payload as a GitHub Release asset in 12hrformat/copper-ingot-repo.\n'
+                      '3. Copy package.json to iso/copper/pkg/<category>/<name> and replace REPLACE_WITH_RELEASE_TAG.\n'
+                      '4. Regenerate and validate the index: python3 tools/index.py && python3 tools/index.py --check\n'
+                      '5. Audit release assets: python3 tools/audit.py\n\n'
+                      'The payload includes the requested package and its Depends/Pre-Depends closure. '
+                      'It does not run Debian maintainer scripts. Manual compatibility review is mandatory.\n',
+                      encoding='utf-8'
+                  )
+                  (bundle / 'SHA256SUMS').write_text(f'{digest}  {payload_name}\n', encoding='utf-8')
+
+                  zip_path = output / f'{stem}.zip'
+                  with zipfile.ZipFile(zip_path, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=1, allowZip64=True) as archive:
+                      for path in sorted(bundle.rglob('*')):
+                          if path.is_file():
+                              archive.write(path, path.relative_to(bundle).as_posix())
+
+                  built.append({
+                      'name': name,
+                      'version': version,
+                      'tier': item['tier'],
+                      'popcon_vote': item['popcon_vote'],
+                      'category': item['category'],
+                      'dependency_count': len(records),
+                      'zip': zip_path.name,
+                      'zip_size': zip_path.stat().st_size,
+                      'payload_sha256': digest,
+                      'payload_size': size,
+                  })
+                  print(f"BUILT {item['tier'].upper()} {name}={version}: {len(records)} .deb files, {zip_path.stat().st_size} byte ZIP")
+              except Exception as exc:
+                  failures.append({'name': name, 'version': version, 'error': str(exc)})
+                  print(f'FAILED {name}={version}: {exc}')
+
+          (Path('out') / 'built-packages.json').write_text(json.dumps(built, indent=2) + '\n', encoding='utf-8')
+          (Path('out') / 'failures.json').write_text(json.dumps(failures, indent=2) + '\n', encoding='utf-8')
+          if not built:
+              raise SystemExit('No package bundles were built successfully.')
+          print(f'Built {len(built)} package ZIPs; failed {len(failures)}.')
+          PY
+
+      - name: Upload individual package ZIPs and the intake manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: ingot-intake-${{ github.run_number }}
+          path: |
+            out/bundles/*.zip
+            out/queue.json
+            out/built-packages.json
+            out/failures.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
