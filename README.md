@@ -1,4 +1,4 @@
-# copper-ingot-repo
+﻿# copper-ingot-repo
 
 the package repos
 
@@ -12,15 +12,15 @@ overrides it):
     iso/copper/pkg/index.json              name -> category, one entry per line
     iso/copper/pkg/<category>/<name>       one JSON page per package (no extension)
 
-`index.json` is **generated from the pages**, never hand-edited — see
+`index.json` is **generated from the pages**, never hand-edited â€” see
 "Regenerating and checking the index" below.
 
 What ingot fetches, exactly:
 
 1. `<repo-url>/iso/copper/pkg/index.json`
-   — maps a package name to its category
+   â€” maps a package name to its category
 2. `<repo-url>/iso/copper/pkg/<category>/<name>`
-   — the package's JSON page
+   â€” the package's JSON page
 
 `.nojekyll` sits at the repo root so Pages serves every file verbatim,
 including the extensionless package pages.
@@ -47,7 +47,7 @@ means the page is at `iso/copper/pkg/network/tcpdump`.
 
 One key per line, values on the same line as the key. Strings are
 double-quoted; `size` is the one unquoted integer (`"size": 533377`).
-`depends` is the ONLY array and must be on a single line. Pretty-print — a
+`depends` is the ONLY array and must be on a single line. Pretty-print â€” a
 minified one-line file will break ingot, whose parser is a sed line-matcher,
 not a JSON parser.
 
@@ -70,12 +70,12 @@ Field rules:
 | `name` | yes | string, same line as the key |
 | `version` | yes | string |
 | `category` | yes | string, must match `index.json` and the directory |
-| `url` | yes | string — the REAL payload tarball (a Release asset) |
-| `sha256` | yes | string — 64-char hex of that exact tarball |
-| `size` | no | unquoted integer, the payload's byte count — ingot draws a live download bar only when this is present |
+| `url` | yes | string â€” the REAL payload tarball (a Release asset) |
+| `sha256` | yes | string â€” 64-char hex of that exact tarball |
+| `size` | no | unquoted integer, the payload's byte count â€” ingot draws a live download bar only when this is present |
 | `depends` | no | single-line array `["a","b"]`, empty `[]`, or omit the line |
 
-If `url` or `sha256` is missing, ingot refuses to install — by design. Key
+If `url` or `sha256` is missing, ingot refuses to install â€” by design. Key
 order does not matter; field **names** must match exactly.
 
 ## The payload (`url` + `sha256`)
@@ -87,7 +87,7 @@ order does not matter; field **names** must match exactly.
 
       sha256sum <file> | awk '{print $1}'
 
-  If you replace the asset, the bytes (and the hash) change — recompute it.
+  If you replace the asset, the bytes (and the hash) change â€” recompute it.
 
 - The tarball's contents are extracted **relative to `/`** on the target
   system, so it must contain real filesystem paths only:
@@ -115,7 +115,7 @@ All payloads are x86_64 Linux (glibc). They come from two build styles:
   releases, `nmap` from nmap.org 7.95, `tree` from
   [Old-Man-Programmer/tree](https://github.com/Old-Man-Programmer/tree),
   stripped, and staged with `tar -czf out.tar.gz -C <staging> usr`.
-- **Ubuntu 24.04 (noble) debs** (the larger set added later — `firefox`,
+- **Ubuntu 24.04 (noble) debs** (the larger set added later â€” `firefox`,
   the desktop apps, the CLI tools and the `libs/*` packages): unpacked from
   noble `.deb`s and bundled with each package's **full dependency closure**, so
   a single payload already carries everything it needs. `fastfetch` is packaged
@@ -134,7 +134,7 @@ All payloads are x86_64 Linux (glibc). They come from two build styles:
   repository's `BUGS.md`.
 
 Because the deb-based payloads bundle their closure, `depends` is mostly empty
-for them — the libraries are already inside the tarball. There are three
+for them â€” the libraries are already inside the tarball. There are three
 exceptions:
 
 - `tcpdump` and `nmap` keep the older split style: both binaries have
@@ -143,7 +143,7 @@ exceptions:
   `libpcap` first.
 - The ncurses programs (`nano`, `less`, `vim-tiny`, `htop`, `ncdu`, `tmux`,
   `zsh`) and the `libreadline8t64` library depend on `ncurses-base`. ncurses
-  reads the terminfo database at runtime, and terminfo ships in `ncurses-base` —
+  reads the terminfo database at runtime, and terminfo ships in `ncurses-base` â€”
   an `Essential: yes` package that a closure walk against an empty dpkg status
   never pulls in. Without it any full-screen program dies with
   `Error opening terminal: linux.` on the VGA console.
@@ -160,8 +160,18 @@ ships no ELF, so it has no dependency closure and declares none. It exists so a
 niri login can refresh the config the ISO baked in: `startniri` seeds that tree
 into the user's home and repairs a partial one, and `ingot install niri-configs`
 puts the same reviewed tree back at `usr/share/copper/niri-skel/`. It is data
-for the session, not the compositor — see "Deliberately not packaged" for why
-the compositor itself is not a package.
+for the session, not the compositor.
+
+`hyprland-def-config` is the same kind of package for the Hyprland session: Copper's
+Hyprland configuration tree (the ML4W-derived dotfiles from
+`12hrformat/copper-hyprland-configs`), staged at
+`usr/share/copper/hyprland-skel/`. It ships no ELF, has no dependency closure,
+and exists so the first Hyprland login can refresh the config the ISO baked in
+(`starthyprland` offers it and installs it with `ingot install hyprland-def-config`).
+It is data for the session, not the compositor.
+
+`hyprland` is a separate meta package that depends on `hyprland-def-config`, so
+`sudo ingot install hyprland` pulls the default Hyprland config package by name.
 
 `neofetch` was dropped in favour of `fastfetch`: it is a bash script and the
 image has no `bash`, so it installed but could not run at all. `fastfetch` is a
@@ -188,11 +198,11 @@ their command name in exactly that script with `update-alternatives`:
 `sl` (`usr/games/sl`) and `john` (`usr/sbin/john`) also gain a `usr/bin`
 symlink so they land on the default `PATH`. Debian's deliberate renames get an
 alias too, because the package is named after the tool the user types:
-`usr/bin/bat` → `batcat` and `usr/bin/fd` → `fdfind`.
+`usr/bin/bat` â†’ `batcat` and `usr/bin/fd` â†’ `fdfind`.
 
 That last defect had already shipped here: `bat`, `fd-find` and `vim-tiny`
 installed a binary that none of the names in the table above could invoke. All
-three were relinked and re-uploaded, so their `sha256` values changed —
+three were relinked and re-uploaded, so their `sha256` values changed â€”
 `ingot update` picks the new bytes up on its own, because `update` compares the
 page's `sha256` against the installed manifest.
 
@@ -208,7 +218,7 @@ running Copper image. `niri-configs` is verified the same way: the published
 Four packages, `make`, `xfce4-screenshooter`, `xfce4-notifyd` and `tumbler`,
 all under `tools`. Three of them exist because of one decision in the `gui`
 stage: it installs the bare `xfce4` metapackage with `--no-install-recommends`,
-and on noble that meta has no `Recommends` at all — the goodies the Xubuntu
+and on noble that meta has no `Recommends` at all â€” the goodies the Xubuntu
 desktop pulls in live in `xubuntu-desktop`, which this image deliberately does
 not install. So `xfce4-notifyd` (notifications), `tumbler` (Thunar's thumbnails)
 and `xfce4-screenshooter` are absent from a Copper desktop by construction, not
@@ -225,8 +235,8 @@ ecosystem. `niri`, `waybar`, `swaybg`, `sway-notification-center`, `fuzzel`,
 `kitty`, `seatd` and `policykit-1-gnome` are all **baked into the ISO** by the
 `niri` build stage (`12hrformat/copper`, `iso/build.sh`, `build_niri`), because
 a live image with no network has to come up complete. There is nothing to add
-there, and packaging the compositor's own libraries would only duplicate — at a
-possibly different soname — what the image already ships.
+there, and packaging the compositor's own libraries would only duplicate â€” at a
+possibly different soname â€” what the image already ships.
 
 ### The fourth batch: lspci, lsusb, ip, dig and the two libraries that unblock apps
 
@@ -240,7 +250,7 @@ Linux machine that is not theirs yet:
 | pkg-config | tools | `pkg-config` |
 | iproute2 | network | `ip`, `ss`, `tc`, `bridge`, `devlink` |
 | bind9-dnsutils | network | `dig`, `host`, `nslookup`, `nsupdate`, `delv` |
-| libfuse2t64 | libs | — (no command; it is what AppImages need) |
+| libfuse2t64 | libs | â€” (no command; it is what AppImages need) |
 
 The image's base is busybox, so `ip` and `dig` did not exist at all, and there
 was no way to look at the PCI or USB bus. `pkg-config` joins `make` on the
@@ -266,11 +276,11 @@ types `ssh` is not doing anything exotic.
 
 | package | category | what you type |
 | --- | --- | --- |
-| thunar-archive-plugin | tools | — (Thunar's *Extract here* / *Create archive*) |
+| thunar-archive-plugin | tools | â€” (Thunar's *Extract here* / *Create archive*) |
 | galculator | tools | `galculator` |
-| atril | tools | `atril` — PDF and PostScript |
+| atril | tools | `atril` â€” PDF and PostScript |
 | mpv | tools | `mpv` |
-| feh | tools | `feh` — images, and `feh --bg-scale` for a wallpaper |
+| feh | tools | `feh` â€” images, and `feh --bg-scale` for a wallpaper |
 | mc | tools | `mc`, `mcedit` |
 | screen | tools | `screen` |
 | sqlite3 | tools | `sqlite3` |
@@ -279,7 +289,7 @@ types `ssh` is not doing anything exotic.
 | iperf3 | network | `iperf3` |
 
 The other five are toys, and they are here because they are the packages people
-install *on purpose* — a machine that cannot answer `fortune | cowsay | lolcat`
+install *on purpose* â€” a machine that cannot answer `fortune | cowsay | lolcat`
 is complete and also less fun:
 
 | package | category | what you type |
@@ -303,15 +313,15 @@ Two of these have a history here rather than a wish list behind them:
   reached with it, and neither could a file be `scp`-ed off it. `sshpass` and
   `iperf3` come with it as the two things that turn a network problem from an
   argument into a measurement.
-- `screen` was already on the machine as a *dependency* — `tumbler`'s and
-  `xfce4-notifyd`'s closures pull it in, which is how it was noticed — but
+- `screen` was already on the machine as a *dependency* â€” `tumbler`'s and
+  `xfce4-notifyd`'s closures pull it in, which is how it was noticed â€” but
   `ingot install screen` had nothing to install. It does now.
 
 ### The sixth batch: the fonts, which are printed rather than typed
 
 The ISO already carries a working font stack (JetBrains Mono, Hack, Fira Code,
 DejaVu, Liberation, Noto core and mono, Noto Color Emoji, Symbola, Powerline,
-Font Awesome), and the VGA console has a 512-glyph PSF, so the `─` in
+Font Awesome), and the VGA console has a 512-glyph PSF, so the `â”€` in
 fastfetch's config stops printing as `?`. What that stack cannot draw is the
 long tail:
 
@@ -330,9 +340,9 @@ which is why the payload is additive rather than a replacement.
 unmodified. Symbols-only is on purpose: patching every terminal face into a
 nerd build means a download per family and a font-choice decision, while one
 symbols font works as a per-glyph fallback for whatever monospace face is
-already selected. Its cmap carries the codepoints the icon-mode UIs ask for —
+already selected. Its cmap carries the codepoints the icon-mode UIs ask for â€”
 Powerline `U+E0B0`/`U+E0B2`, Devicons `U+E5FA`, Font Awesome `U+F121`, Material
-`U+F0001` — and deliberately not box drawing, which stays with the text faces.
+`U+F0001` â€” and deliberately not box drawing, which stays with the text faces.
 The payload also installs upstream's
 `etc/fonts/conf.d/10-nerd-font-symbols.conf`, whose aliases put the symbols font
 late in the fallback list for the monospace family. It does not hijack the
@@ -345,7 +355,7 @@ rest: both tarballs carry only relative `usr/...`/`etc/...` paths, their
 `sha256` was computed from the bytes actually uploaded, `fc-scan` reads every
 face back out of the extracted tree, and a scratch-root install puts the fonts
 under `<root>/usr/share/fonts/truetype/`. There is no `postinst` to refresh the
-fontconfig cache, and none is needed — fontconfig re-reads a directory when its
+fontconfig cache, and none is needed â€” fontconfig re-reads a directory when its
 mtime changes, so a font installed into a live system is picked up by the next
 process. `fc-cache -f` is the manual version if anything looks stale.
 
@@ -364,7 +374,7 @@ One package, `python3`: 43 noble debs unpacked into a single payload, 30.9 MB
 compressed and 77 MB installed. `ingot install python3` leaves `python3.12`
 (3.12.3-1ubuntu0.17), its stdlib and shared libraries, `pip` 24.0,
 `setuptools` 68.1.2, `wheel` 0.42.0 and `python3.12-venv`'s `ensurepip`
-wheels behind — enough to run a script, `pip install`, or `python3 -m venv`
+wheels behind â€” enough to run a script, `pip install`, or `python3 -m venv`
 without a second download.
 
 | package | category | what you type | the closure carries |
@@ -377,7 +387,7 @@ interpreter links against is in the tarball rather than assumed on the target.
 That includes noble's libc6 and loader, exactly as `nano`'s payload has carried
 them since the first batch. `depends` is `["ncurses-base"]` and nothing else:
 terminfo is read at runtime by readline and curses, and it is Essential in
-Debian, so a closure walk never pulls it in — the same exception `nano`,
+Debian, so a closure walk never pulls it in â€” the same exception `nano`,
 `less`, `htop`, `ncdu`, `tmux` and `zsh` already make.
 
 The payload adds `usr/bin/python -> python3`. Debian deliberately leaves bare
@@ -410,7 +420,7 @@ other deb batches, it has not been boot-tested on a running image.
 ### The eighth batch: the basics
 
 Sixteen packages. The earlier batches filled in a desktop, a network toolkit and
-a hacking shelf; this one is the layer underneath all of them — the commands a
+a hacking shelf; this one is the layer underneath all of them â€” the commands a
 person reaches for before they know what they are looking for.
 
 | package | category | what you type |
@@ -457,13 +467,13 @@ inside it.
 `sysstat`, `smartmontools` and `lm-sensors` answer three different versions of
 "what is this machine doing": `iostat`/`sar` for load over time, `smartctl` for
 the disk's own health, `sensors` for temperature and fans. `parted` and
-`gddrescue` are the disk pair — partition it, then rescue what is on it before
+`gddrescue` are the disk pair â€” partition it, then rescue what is on it before
 anything else touches it.
 
 `nftables` and `wireguard-tools` are the two network basics that were missing.
 `wg` is a compiled binary; `wg-quick` is a bash script that calls `ip` and
 `sysctl`, so its page declares all three (`bash`, `iproute2`, `procps`). A
-config that sets `DNS=` also needs `resolvconf`, which is not packaged — the
+config that sets `DNS=` also needs `resolvconf`, which is not packaged â€” the
 interface comes up, the DNS line does not.
 
 Three notes on what the payloads carry:
@@ -490,11 +500,11 @@ Two packages, both desktop finishing moves:
 
 | package | category | what you type |
 | --- | --- | --- |
-| cava | tools | `cava` — the terminal audio visualizer |
-| code | tools | `code`, `code-tunnel` — VS Code |
+| cava | tools | `cava` â€” the terminal audio visualizer |
+| code | tools | `code`, `code-tunnel` â€” VS Code |
 
-`cava` is the noble `0.7.4-1build2` deb tree — the binary, the example config
-and the `cava.psf` console font — rebuilt as `0.7.4-1copper1` with upstream's
+`cava` is the noble `0.7.4-1build2` deb tree â€” the binary, the example config
+and the `cava.psf` console font â€” rebuilt as `0.7.4-1copper1` with upstream's
 two-line PulseAudio fix: the shipped `0.7.4` freed the main loop before it had
 stopped and segfaulted on open. The rebuild bundles iniparser, so the binary's
 `NEEDED` entries are ALSA, pulse-simple, pulse, fftw3, ncursesw, tinfo and libc,
@@ -503,14 +513,14 @@ payload is still the deb tree alone with an empty `depends`.
 
 `code` is Microsoft's `1.145.2` deb (the one from their apt repo, not the
 tarball). The deb unpacks everything under `usr/share/code` and creates
-`usr/bin/code` in its `postinst`, so the payload adds that symlink itself —
+`usr/bin/code` in its `postinst`, so the payload adds that symlink itself â€”
 `usr/bin/code -> ../share/code/bin/code`, relative, the same rule the
 `update-alternatives` renames follow. Its `NEEDED` closure resolves against the
 image's GTK3/X11 stack with exactly one exception:
 `microsoft-authentication`'s `libmsalruntime.so` wants `libwebkit2gtk-4.1.so.0`,
 which the image does not ship. That one file is dropped from the payload rather
-than dragging the webkit2gtk closure in behind it — a hundred-plus megabytes for
-an authentication path — and without it VS Code's Microsoft login falls back to
+than dragging the webkit2gtk closure in behind it â€” a hundred-plus megabytes for
+an authentication path â€” and without it VS Code's Microsoft login falls back to
 the browser/device-code flow, which needs no extra library.
 
 At 377 MB compressed (~1.1 GB installed) `code` is now the largest payload in
@@ -542,7 +552,7 @@ same empty-dpkg-status rule as every other batch: `wine`, `wine64`, `wine32`,
 link against. 32-bit matters here in a way it does not for the rest of the repo:
 a large share of Windows software is still i386, and a wine that cannot start a
 32-bit `.exe` is the half of wine people notice. That is why the payload carries
-an i386 glibc, an i386 loader and the i386 side of `libwine` — and why it is
+an i386 glibc, an i386 loader and the i386 side of `libwine` â€” and why it is
 492 MB compressed, ~1.4 GB installed.
 
 Three hand-fixes on top of the deb trees, all of them the same rule this repo
@@ -561,13 +571,13 @@ has hit before:
 - **What is not shipped.** `/etc` and `/var` are dropped: PAM, fontconfig,
   `ld.so.conf` and apt belong to the running image, and the closure only has
   noble defaults for them. So are the base-system programs the empty-status
-  resolve drags in (`passwd`, `chage`, `gpasswd`, `debconf` and friends) — their
+  resolve drags in (`passwd`, `chage`, `gpasswd`, `debconf` and friends) â€” their
   libraries stay, because the closure genuinely links them, but nothing in a
   wine install should overwrite the image's own `passwd`. Docs, man pages,
   locales and desktop icons are stripped too.
 
 Footprint is the honest caveat: ~1.4 GB installed. The live image's writable
-overlay is a tmpfs capped at half of RAM, so this needs roughly 2 GB free — an
+overlay is a tmpfs capped at half of RAM, so this needs roughly 2 GB free â€” an
 8 GB machine, or a persisted install. On a 4 GB live session `ingot install
 wine` can fill the overlay. The 32-bit half is what makes it that size; a
 64-bit-only payload could be about half, and is the fallback if the footprint
@@ -579,7 +589,7 @@ by name starts working on the next boot; `wine setup.exe` works immediately.
 Wine's mono and gecko are **not** bundled (they are separate downloads upstream,
 not noble packages), so a .NET application will ask to fetch mono on first run.
 
-Verified from the extracted tree through the payload's own loaders — the 64-bit
+Verified from the extracted tree through the payload's own loaders â€” the 64-bit
 loader for `wine64 --version` and the 32-bit loader for `wine --version`, both of
 which print `wine-9.0 (Ubuntu 9.0~repack-4build3)`, every `NEEDED` entry of both
 stubs resolving inside the payload. The tarball carries no absolute or `..`
@@ -609,7 +619,7 @@ an `i386-pc` MBR core image or register an EFI boot entry, and `update-grub`
 can then generate `grub.cfg` with the staged scripts. The signed EFI binaries
 and shim are shipped alongside the unsigned ones, so Secure Boot does not need
 a second download. Because ingot never runs maintainer scripts, the payload
-places `/etc/default/grub` and `/etc/grub.d` directly — Ubuntu installs those
+places `/etc/default/grub` and `/etc/grub.d` directly â€” Ubuntu installs those
 through `ucf`, which would otherwise leave an installed GRUB with nothing to
 run.
 
@@ -630,14 +640,15 @@ bytes actually uploaded. It has not been boot-tested on a running Copper image.
 
 ## Deliberately not packaged
 
-`niri` is a Wayland compositor, not an application: it needs a running
-Wayland session plus a seat manager (`seatd`/`logind`) to take the seat, while
-Copper's live image boots under busybox init. Nothing installable would make it
-start, so it is a v1.2 project, not a package. Shipping it would only add a
-payload that cannot run. (The compositor is instead baked into the ISO by the
-`niri` build stage, behind the first-boot wizard's Desktop question. The
-*config* for that session **is** packaged — `niri-configs` above — because it
-is plain files with no runtime to satisfy.)
+`hyprland` and `niri` are Wayland compositors, not applications: they need a
+running Wayland session plus a seat manager (`seatd`/`logind`) to take the seat,
+while Copper's live image boots under busybox init. Nothing installable would
+make them start, so they are v1.2 work, not packages. Shipping them would only
+add payloads that cannot run. (The compositors are instead baked into the ISO by
+the `hypr`/`niri` build stages, behind the first-boot wizard's Desktop question.
+The *configs* for those sessions **are** packaged - `hyprland-def-config` (and
+the `hyprland` meta package) and `niri-configs` above - because they are plain
+files with no runtime to satisfy.)
 
 ## Regenerating and checking the index
 
@@ -651,7 +662,7 @@ It refuses to write a page that is not JSON, whose `name`/`category` disagree
 with the file and directory it lives in, that is missing `version`, `url`,
 `size`, `sha256` or `depends`, or whose `depends` names something with no page.
 The output is strict JSON *and* one entry per line, because `ingot` reads it as
-text (a POSIX sh script with no JSON parser — `category_for()` seds the line).
+text (a POSIX sh script with no JSON parser â€” `category_for()` seds the line).
 
 The re-read at the end is not ceremony. The first version of this generator
 wrote every entry and then stopped, one byte short of the closing brace: valid
@@ -671,22 +682,22 @@ The other half is the release itself:
 
 It resolves each page's URL, lists that release's assets, and checks the name,
 size and `sha256` against what GitHub reports, then reports assets no page
-names — a payload published and never offered, or removed from the pages and
+names â€” a payload published and never offered, or removed from the pages and
 left behind. It uses `GITHUB_TOKEN`/`GH_TOKEN` if set and works unauthenticated
 if not.
 
 ## Adding a package
 
 1. **Stage and build the tarball.** Contents extract relative to `/`; use
-   `usr/...` paths only — no absolute paths, no `..`:
+   `usr/...` paths only â€” no absolute paths, no `..`:
 
        mkdir -p staging/usr/bin
        cp hello staging/usr/bin/
        tar -czf hello-1.0-1.tar.gz -C staging usr
        tar -tzf hello-1.0-1.tar.gz     # inspect: usr/... only
 
-   If the command name comes from the deb's `postinst` — an
-   `update-alternatives` name, or a Debian rename — add it yourself as a
+   If the command name comes from the deb's `postinst` â€” an
+   `update-alternatives` name, or a Debian rename â€” add it yourself as a
    relative symlink in the staging tree. Nothing runs `postinst` here, so the
    payload is the only thing that can create it:
 
@@ -709,7 +720,7 @@ if not.
    way). Delete any same-named asset first; `curl` has no `--clobber`.
 
 3. **Compute the sha256 of the exact asset bytes** (the file you just
-   uploaded — hash it locally, don't rebuild after hashing):
+   uploaded â€” hash it locally, don't rebuild after hashing):
 
        sha256sum hello-1.0-1.tar.gz | awk '{print $1}'
 
@@ -726,7 +737,7 @@ if not.
          "depends": []
        }
 
-5. **Regenerate `index.json`** — the generator reads the pages, so this is one
+5. **Regenerate `index.json`** â€” the generator reads the pages, so this is one
    command, not an edit:
 
        python3 tools/index.py
@@ -739,7 +750,7 @@ if not.
 
 ## Verifying
 
-Point ingot at the site and install into a scratch root — it never touches
+Point ingot at the site and install into a scratch root â€” it never touches
 your real filesystem this way (`ingot` is
 `iso/rootfs-overlay/usr/bin/ingot` in `12hrformat/copper`):
 

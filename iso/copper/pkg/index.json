@@ -44,6 +44,8 @@
   "gsettings": "tools",
   "htop": "tools",
   "hyperfine": "tools",
+  "hyprland": "desktop",
+  "hyprland-def-config": "desktop",
   "ifupdown": "tools",
   "iperf3": "network",
   "iproute2": "network",
