@@ -1,0 +1,9 @@
+{
+  "name": "dirmngr",
+  "version": "2.4.4-2ubuntu17.6",
+  "category": "tools",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/dirmngr-2.4.4-2ubuntu17.6.tar.gz",
+  "size": 17325945,
+  "sha256": "88cac2938b435add0275f737b5fa3df1f7394bd8aee0334f751e197931289957",
+  "depends": []
+}

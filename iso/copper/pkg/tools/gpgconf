@@ -1,0 +1,9 @@
+{
+  "name": "gpgconf",
+  "version": "2.4.4-2ubuntu17.6",
+  "category": "tools",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/gpgconf-2.4.4-2ubuntu17.6.tar.gz",
+  "size": 6497830,
+  "sha256": "a075d5848e16d4c61d8a05b7c33a04f8852521e8e7ee252b41da37066bce532f",
+  "depends": []
+}

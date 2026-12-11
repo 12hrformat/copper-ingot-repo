@@ -1,0 +1,9 @@
+{
+  "name": "debian-archive-keyring",
+  "version": "2023.4ubuntu1",
+  "category": "tools",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/debian-archive-keyring-2023.4ubuntu1.tar.gz",
+  "size": 211221,
+  "sha256": "a04d9b7cdc3d74f7384917234d6af4e1b2d34066bb8bf92e2a95eea10c17e79c",
+  "depends": []
+}

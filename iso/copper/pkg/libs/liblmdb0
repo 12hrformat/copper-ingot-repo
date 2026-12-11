@@ -1,0 +1,9 @@
+{
+  "name": "liblmdb0",
+  "version": "0.9.31-1build1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/liblmdb0-0.9.31-1build1.tar.gz",
+  "size": 5368078,
+  "sha256": "0294c1055310fff483b26dae9f527a728dd6024a67df97639f16fffb714ac316",
+  "depends": []
+}

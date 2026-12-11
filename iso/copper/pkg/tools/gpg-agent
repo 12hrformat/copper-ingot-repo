@@ -1,0 +1,9 @@
+{
+  "name": "gpg-agent",
+  "version": "2.4.4-2ubuntu17.6",
+  "category": "tools",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/gpg-agent-2.4.4-2ubuntu17.6.tar.gz",
+  "size": 7018990,
+  "sha256": "e9e5146e6da39cbcd564deca925a965bf5fb6126b9c3abbcc00b8028072df5e1",
+  "depends": []
+}

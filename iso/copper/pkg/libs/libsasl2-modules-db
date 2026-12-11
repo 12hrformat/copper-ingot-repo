@@ -1,0 +1,9 @@
+{
+  "name": "libsasl2-modules-db",
+  "version": "2.1.28+dfsg1-5ubuntu3.2",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libsasl2-modules-db-2.1.28+dfsg1-5ubuntu3.2.tar.gz",
+  "size": 6174962,
+  "sha256": "c6295dd99398096de3820200e627b7da44f945f82e201e795a0a32455b349eba",
+  "depends": []
+}

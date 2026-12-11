@@ -1,0 +1,9 @@
+{
+  "name": "libedit2",
+  "version": "3.1-20230828-1build1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libedit2-3.1-20230828-1build1.tar.gz",
+  "size": 5610315,
+  "sha256": "0a54e6598d5acd9a17572a7e1974d07424182b9133903e9660fb33a9c59ee317",
+  "depends": []
+}

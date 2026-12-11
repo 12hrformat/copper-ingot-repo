@@ -1,0 +1,9 @@
+{
+  "name": "man-db",
+  "version": "2.12.0-4build2",
+  "category": "tools",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/man-db-2.12.0-4build2.tar.gz",
+  "size": 9543911,
+  "sha256": "3eb376f5e900fa0ffd1b545dcb12646528719a35ced7353f45ba8df37942722a",
+  "depends": []
+}

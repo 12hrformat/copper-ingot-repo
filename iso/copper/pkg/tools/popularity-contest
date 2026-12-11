@@ -1,0 +1,9 @@
+{
+  "name": "popularity-contest",
+  "version": "1.77ubuntu1",
+  "category": "tools",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/popularity-contest-1.77ubuntu1.tar.gz",
+  "size": 8874532,
+  "sha256": "4765bed4184e69f3fb578f240a5d049f120021a83758867c4bcbe8dc86233da5",
+  "depends": []
+}

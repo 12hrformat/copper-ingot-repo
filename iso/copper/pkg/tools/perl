@@ -1,0 +1,9 @@
+{
+  "name": "perl",
+  "version": "5.38.2-3.2ubuntu0.7",
+  "category": "tools",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/perl-5.38.2-3.2ubuntu0.7.tar.gz",
+  "size": 23988264,
+  "sha256": "c2e8cd6d5ab91769e24d9cafdf697b9639be8fdf7e3f5cf46e7548f19b17f0dc",
+  "depends": []
+}

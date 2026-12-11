@@ -1,0 +1,9 @@
+{
+  "name": "groff-base",
+  "version": "1.23.0-3build2",
+  "category": "tools",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/groff-base-1.23.0-3build2.tar.gz",
+  "size": 7667639,
+  "sha256": "80c577c165b1640eb8d59b1a3915a85c93ede55fa17340e9be1560b6b14f1f7c",
+  "depends": []
+}

@@ -1,0 +1,9 @@
+{
+  "name": "libsasl2-2",
+  "version": "2.1.28+dfsg1-5ubuntu3.2",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libsasl2-2-2.1.28+dfsg1-5ubuntu3.2.tar.gz",
+  "size": 8536791,
+  "sha256": "cd90c93295229c693f98a190ca36227258f913049abfb54d7ef400176f1c13e0",
+  "depends": []
+}

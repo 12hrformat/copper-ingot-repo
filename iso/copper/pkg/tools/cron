@@ -1,0 +1,9 @@
+{
+  "name": "cron",
+  "version": "3.0pl1-184ubuntu2",
+  "category": "tools",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/cron-3.0pl1-184ubuntu2.tar.gz",
+  "size": 21424895,
+  "sha256": "1697ad7930deab29c579c69069fe40235fe0557a5a83926925b624169309fb19",
+  "depends": []
+}

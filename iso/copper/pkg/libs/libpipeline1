@@ -1,0 +1,9 @@
+{
+  "name": "libpipeline1",
+  "version": "1.5.7-2",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libpipeline1-1.5.7-2.tar.gz",
+  "size": 5341956,
+  "sha256": "1ef4a4062aa7b83240c028e0083c192809191670f176808cfbce40465324c69b",
+  "depends": []
+}

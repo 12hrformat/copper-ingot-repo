@@ -1,0 +1,9 @@
+{
+  "name": "libksba8",
+  "version": "1.6.6-1build1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libksba8-1.6.6-1build1.tar.gz",
+  "size": 5523117,
+  "sha256": "4629382573747e5c4f0353c25000e0d8864eb64ee6f0c91b7302c7858990ffa4",
+  "depends": []
+}

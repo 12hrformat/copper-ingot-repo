@@ -1,0 +1,9 @@
+{
+  "name": "libatomic1",
+  "version": "14.2.0-4ubuntu2~24.04.1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libatomic1-14.2.0-4ubuntu2_24.04.1.tar.gz",
+  "size": 5328742,
+  "sha256": "56812b3e4e35df3f5671dbc4f34036a0b1bea8ff5a39466210b3ec9ab93cd535",
+  "depends": []
+}

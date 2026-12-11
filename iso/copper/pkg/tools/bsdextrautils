@@ -1,0 +1,9 @@
+{
+  "name": "bsdextrautils",
+  "version": "2.39.3-9ubuntu6.7",
+  "category": "tools",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/bsdextrautils-2.39.3-9ubuntu6.7.tar.gz",
+  "size": 5597406,
+  "sha256": "e847490886c368c8944cdcec3c6d34b85a14d0bc48706ff5469918a1004b2564",
+  "depends": []
+}

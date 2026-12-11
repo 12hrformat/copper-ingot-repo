@@ -1,0 +1,9 @@
+{
+  "name": "libxcb1",
+  "version": "1.15-1ubuntu2",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libxcb1-1.15-1ubuntu2.tar.gz",
+  "size": 5451654,
+  "sha256": "a10f438d25347e4d2d4a52b640458e7e7a0ef996cbf4a3bff056ef677d3d2c6f",
+  "depends": []
+}

@@ -1,0 +1,9 @@
+{
+  "name": "openssh-server",
+  "version": "1:9.6p1-3ubuntu13.20",
+  "category": "network",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/openssh-server-1_9.6p1-3ubuntu13.20.tar.gz",
+  "size": 17870205,
+  "sha256": "4f18f24157a9d0600361eda32f4abb3b61227d36184cc94950790f6913acd85d",
+  "depends": []
+}

@@ -1,0 +1,9 @@
+{
+  "name": "gpg",
+  "version": "2.4.4-2ubuntu17.6",
+  "category": "tools",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/gpg-2.4.4-2ubuntu17.6.tar.gz",
+  "size": 7993320,
+  "sha256": "b01e13b35b65ec0b0d1eb2745d964e792a8dc4faa3ced4b1d3745ac295718b44",
+  "depends": []
+}

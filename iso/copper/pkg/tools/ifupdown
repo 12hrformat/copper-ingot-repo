@@ -1,0 +1,9 @@
+{
+  "name": "ifupdown",
+  "version": "0.8.41ubuntu1",
+  "category": "tools",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/ifupdown-0.8.41ubuntu1.tar.gz",
+  "size": 12511821,
+  "sha256": "6d8587adb85780f06599c376b2441dcb7c2cf158aaed57c0f7cf5e27c77cfaac",
+  "depends": []
+}

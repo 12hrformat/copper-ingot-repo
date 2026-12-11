@@ -1,0 +1,9 @@
+{
+  "name": "libuchardet0",
+  "version": "0.0.8-1build1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libuchardet0-0.0.8-1build1.tar.gz",
+  "size": 6321491,
+  "sha256": "7d06fc65768aea65db7b8a590758eea9820300b6401642de2f5b6909faaa5faa",
+  "depends": []
+}
