@@ -1,0 +1,9 @@
+{
+  "name": "libxkbcommon0",
+  "version": "1.13.1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libxkbcommon0-1.13.1.tar.gz",
+  "size": 343914,
+  "sha256": "c91a5a895ef87fd65cde0df67655ebbb4592166790161b758fdcb90677039790",
+  "depends": []
+}

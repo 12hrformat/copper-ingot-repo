@@ -1,0 +1,9 @@
+{
+  "name": "libwacom9",
+  "version": "2.18.0",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libwacom9-2.18.0.tar.gz",
+  "size": 52559,
+  "sha256": "c7202d324b36c718289a2c04ed9ece2fcf87adcd0dd22a107cdd19944de7743b",
+  "depends": []
+}

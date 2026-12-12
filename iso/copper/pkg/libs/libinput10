@@ -1,0 +1,9 @@
+{
+  "name": "libinput10",
+  "version": "1.31.1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libinput10-1.31.1.tar.gz",
+  "size": 352406,
+  "sha256": "987e29824a4ee43718f5ff60e0a64471517bf34239e1be2c40469cf6da8c2578",
+  "depends": ["libwacom9"]
+}
