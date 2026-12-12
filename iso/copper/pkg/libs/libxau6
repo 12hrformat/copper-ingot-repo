@@ -1,0 +1,9 @@
+{
+  "name": "libxau6",
+  "version": "1:1.0.9-1build6",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libxau6-1_1.0.9-1build6.tar.gz",
+  "size": 5325418,
+  "sha256": "9251bca0f823d610021a3e9277833c13855d39b2fa3adb008729ad91a12a8926",
+  "depends": []
+}

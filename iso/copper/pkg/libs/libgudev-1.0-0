@@ -1,0 +1,9 @@
+{
+  "name": "libgudev-1.0-0",
+  "version": "1:238-5ubuntu1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libgudev-1.0-0-1_238-5ubuntu1.tar.gz",
+  "size": 8024512,
+  "sha256": "2cc563278f2635aabb686f2411651e1aaefae1f9fb5a2bdaae69c35784396260",
+  "depends": []
+}

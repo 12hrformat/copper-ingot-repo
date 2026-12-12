@@ -1,0 +1,9 @@
+{
+  "name": "libdrm2",
+  "version": "2.4.125-1ubuntu0.1~24.04.2",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libdrm2-2.4.125-1ubuntu0.1_24.04.2.tar.gz",
+  "size": 5365765,
+  "sha256": "e3dbeca07ae1abe341abe689dc38024278c245224643533f6901952d11815197",
+  "depends": []
+}

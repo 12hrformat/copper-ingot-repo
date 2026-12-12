@@ -1,0 +1,9 @@
+{
+  "name": "libgstreamer1.0-0",
+  "version": "1.24.2-1ubuntu0.2",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libgstreamer1.0-0-1.24.2-1ubuntu0.2.tar.gz",
+  "size": 10160497,
+  "sha256": "fb02cd3627492f7abe7cffbd541feae0c5ea40af3d451f9d1cf0b967320440dd",
+  "depends": []
+}

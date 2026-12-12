@@ -1,0 +1,9 @@
+{
+  "name": "libwebp7",
+  "version": "1.3.2-0.4build3",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libwebp7-1.3.2-0.4build3.tar.gz",
+  "size": 5583500,
+  "sha256": "213bd1568aa297bab98c5e2adbde0a444bbad89833c480b82774c2bcfb0bacce",
+  "depends": []
+}

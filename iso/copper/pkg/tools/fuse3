@@ -1,0 +1,9 @@
+{
+  "name": "fuse3",
+  "version": "3.14.0-5build1",
+  "category": "tools",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/fuse3-3.14.0-5build1.tar.gz",
+  "size": 11476083,
+  "sha256": "c835c40afc8d8d1c407451c5d61f3ce081a2ff1458a400de066d201969e4f557",
+  "depends": []
+}

@@ -1,0 +1,9 @@
+{
+  "name": "liblcms2-2",
+  "version": "2.14-2ubuntu0.1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/liblcms2-2-2.14-2ubuntu0.1.tar.gz",
+  "size": 5494673,
+  "sha256": "9af183c5a6e90b7348bd44a285f8e9e7d9cf37af7c4d2ea479331f3727f5f577",
+  "depends": []
+}

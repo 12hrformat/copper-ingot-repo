@@ -1,0 +1,9 @@
+{
+  "name": "ssl-cert",
+  "version": "1.1.2ubuntu1",
+  "category": "tools",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/ssl-cert-1.1.2ubuntu1.tar.gz",
+  "size": 14033983,
+  "sha256": "e7b045fe43f8355c191b722a31f6bdca6d8e70e073d518a79f0886f347f353fe",
+  "depends": []
+}

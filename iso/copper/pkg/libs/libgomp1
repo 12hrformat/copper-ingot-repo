@@ -1,0 +1,9 @@
+{
+  "name": "libgomp1",
+  "version": "14.2.0-4ubuntu2~24.04.1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libgomp1-14.2.0-4ubuntu2_24.04.1.tar.gz",
+  "size": 5476561,
+  "sha256": "ce92418ae370fb5ca7e2604832853254d038f21b8db05e7c21f983a50f6c5ff7",
+  "depends": []
+}

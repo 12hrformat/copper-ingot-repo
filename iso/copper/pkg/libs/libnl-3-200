@@ -1,0 +1,9 @@
+{
+  "name": "libnl-3-200",
+  "version": "3.7.0-0.3build1.1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libnl-3-200-3.7.0-0.3build1.1.tar.gz",
+  "size": 5377538,
+  "sha256": "7bb628f5b25e2b3fc9bfbbc87aac938a6dc3bbdd35d2b4ed35bb50316fb6aabe",
+  "depends": []
+}

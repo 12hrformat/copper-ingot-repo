@@ -1,0 +1,9 @@
+{
+  "name": "libnl-route-3-200",
+  "version": "3.7.0-0.3build1.1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libnl-route-3-200-3.7.0-0.3build1.1.tar.gz",
+  "size": 5589455,
+  "sha256": "2f85c9286507733fba58acff3a8e970d6cf29d35792ebcd978cda37b2d905f8b",
+  "depends": []
+}

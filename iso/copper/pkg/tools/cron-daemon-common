@@ -1,0 +1,9 @@
+{
+  "name": "cron-daemon-common",
+  "version": "3.0pl1-184ubuntu2",
+  "category": "tools",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/cron-daemon-common-3.0pl1-184ubuntu2.tar.gz",
+  "size": 21234133,
+  "sha256": "3fb3d35dd03a65d8631e07e1342e6d6722d17f5a660f6c890e3a738236c6afc3",
+  "depends": []
+}

@@ -1,0 +1,9 @@
+{
+  "name": "libxrender1",
+  "version": "1:0.9.10-1.1ubuntu0.1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libxrender1-1_0.9.10-1.1ubuntu0.1.tar.gz",
+  "size": 6410962,
+  "sha256": "752808de0b28c9ed516681e2ef0583b9fd381593ec8643e22f53ed19a440b421",
+  "depends": []
+}

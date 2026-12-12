@@ -1,0 +1,9 @@
+{
+  "name": "libthai0",
+  "version": "0.1.29-2build1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libthai0-0.1.29-2build1.tar.gz",
+  "size": 5544255,
+  "sha256": "73c62e935ec727e8be44ede6b131de01273bd5a049d950c4d9c690c52ea228af",
+  "depends": []
+}

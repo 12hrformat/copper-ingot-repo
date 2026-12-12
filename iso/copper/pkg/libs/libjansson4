@@ -1,0 +1,9 @@
+{
+  "name": "libjansson4",
+  "version": "2.14-2build2",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libjansson4-2.14-2build2.tar.gz",
+  "size": 5352061,
+  "sha256": "9c0d726e812e00abe34dd7e70bf1dd3b54f7ba85b26c44216a2bf6dff00cdb9f",
+  "depends": []
+}

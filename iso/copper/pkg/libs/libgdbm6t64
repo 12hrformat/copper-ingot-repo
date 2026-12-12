@@ -1,0 +1,9 @@
+{
+  "name": "libgdbm6t64",
+  "version": "1.23-5.1build1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libgdbm6t64-1.23-5.1build1.tar.gz",
+  "size": 5353070,
+  "sha256": "79edc2ef22b9ca1c90e341254975a85cfe748367066cd1eb8cb324edb31b92f6",
+  "depends": []
+}

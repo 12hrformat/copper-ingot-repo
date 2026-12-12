@@ -1,0 +1,9 @@
+{
+  "name": "libldap2",
+  "version": "2.6.10+dfsg-0ubuntu0.24.04.1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libldap2-2.6.10+dfsg-0ubuntu0.24.04.1.tar.gz",
+  "size": 11768063,
+  "sha256": "8c4bab18b75ea4e64eade1efcc4081363e0e197a385206e7777ecd4caf0e05e5",
+  "depends": []
+}

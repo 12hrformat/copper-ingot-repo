@@ -1,0 +1,9 @@
+{
+  "name": "libdeflate0",
+  "version": "1.19-1build1.1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libdeflate0-1.19-1build1.1.tar.gz",
+  "size": 5364116,
+  "sha256": "ebb564ddc3ae3fad2d59f76f248e8141d622926d869ef56a6f493324bf9395ae",
+  "depends": []
+}

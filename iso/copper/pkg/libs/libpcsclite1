@@ -1,0 +1,9 @@
+{
+  "name": "libpcsclite1",
+  "version": "2.0.3-1build1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libpcsclite1-2.0.3-1build1.tar.gz",
+  "size": 5338989,
+  "sha256": "fa7acc5608cb915a18bf755ffc0e0f9759bd5c6ec59a9432a322ee8d3bea2a71",
+  "depends": []
+}

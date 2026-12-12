@@ -1,0 +1,9 @@
+{
+  "name": "libpango-1.0-0",
+  "version": "1.52.1+ds-1build1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libpango-1.0-0-1.52.1+ds-1build1.tar.gz",
+  "size": 12414045,
+  "sha256": "3b38fa8fa2a5d66513f50011a54edb7af24991180b6f65c254614c0c76bd8ce6",
+  "depends": []
+}

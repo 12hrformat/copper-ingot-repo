@@ -1,0 +1,9 @@
+{
+  "name": "libavahi-common3",
+  "version": "0.8-13ubuntu6.2",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libavahi-common3-0.8-13ubuntu6.2.tar.gz",
+  "size": 5371459,
+  "sha256": "1397e5bd9c150c5ecbda5084256acfd3feac05c3b411bf4dbd493f9877856382",
+  "depends": []
+}

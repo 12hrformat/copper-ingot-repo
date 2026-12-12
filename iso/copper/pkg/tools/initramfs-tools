@@ -1,0 +1,9 @@
+{
+  "name": "initramfs-tools",
+  "version": "0.142ubuntu25.8",
+  "category": "tools",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/initramfs-tools-0.142ubuntu25.8.tar.gz",
+  "size": 28735942,
+  "sha256": "64d2cdacb920ede51d848b01b4f6006790e1d404e320ed357e96b574c6f008b1",
+  "depends": []
+}

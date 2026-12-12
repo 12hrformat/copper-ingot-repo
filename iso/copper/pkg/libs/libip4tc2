@@ -1,0 +1,9 @@
+{
+  "name": "libip4tc2",
+  "version": "1.8.10-3ubuntu2",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libip4tc2-1.8.10-3ubuntu2.tar.gz",
+  "size": 5341388,
+  "sha256": "469a0ce44dd65ed86f781baf08322f82bc595e12acc1262788f77b0eb6a86b1e",
+  "depends": []
+}

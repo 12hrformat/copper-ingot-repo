@@ -1,0 +1,9 @@
+{
+  "name": "libnl-genl-3-200",
+  "version": "3.7.0-0.3build1.1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libnl-genl-3-200-3.7.0-0.3build1.1.tar.gz",
+  "size": 5386922,
+  "sha256": "1851bc65ff388376311c18b82c1e17a6eddda74edacfee1ea872140e6fe84662",
+  "depends": []
+}

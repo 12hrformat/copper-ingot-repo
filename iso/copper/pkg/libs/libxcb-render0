@@ -1,0 +1,9 @@
+{
+  "name": "libxcb-render0",
+  "version": "1.15-1ubuntu2",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libxcb-render0-1.15-1ubuntu2.tar.gz",
+  "size": 5466831,
+  "sha256": "ce8c2c6defad14b84fe9d6b661fc59de632c12e9349c3f574972cbe0d25a3e9c",
+  "depends": []
+}

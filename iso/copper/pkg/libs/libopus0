@@ -1,0 +1,9 @@
+{
+  "name": "libopus0",
+  "version": "1.4-1build1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libopus0-1.4-1build1.tar.gz",
+  "size": 5542031,
+  "sha256": "9bb8c4e708e7bcc71c37280dd0b5ffbd8f7c6eaab707f0923835359b20c47538",
+  "depends": []
+}

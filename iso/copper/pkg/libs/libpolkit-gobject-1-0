@@ -1,0 +1,9 @@
+{
+  "name": "libpolkit-gobject-1-0",
+  "version": "124-2ubuntu1.24.04.4",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libpolkit-gobject-1-0-124-2ubuntu1.24.04.4.tar.gz",
+  "size": 9562224,
+  "sha256": "b47cb65bef86f3821e186cb8c7cfd62dbe4f4528b23128b9fb835a83bb263fc2",
+  "depends": []
+}

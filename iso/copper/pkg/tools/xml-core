@@ -1,0 +1,9 @@
+{
+  "name": "xml-core",
+  "version": "0.19",
+  "category": "tools",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/xml-core-0.19.tar.gz",
+  "size": 8989457,
+  "sha256": "709090203456630b3a93f3130f269a5de44e2cb41f6adcc4048f71a994c55010",
+  "depends": []
+}

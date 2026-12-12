@@ -1,0 +1,9 @@
+{
+  "name": "libcairo2",
+  "version": "1.18.0-3build1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libcairo2-1.18.0-3build1.tar.gz",
+  "size": 10804763,
+  "sha256": "7f272ed8ef1f606c16577a3475ce53f53237b95a16d969c0361d1aaa4013fc8e",
+  "depends": []
+}

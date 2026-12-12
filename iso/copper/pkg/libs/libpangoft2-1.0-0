@@ -1,0 +1,9 @@
+{
+  "name": "libpangoft2-1.0-0",
+  "version": "1.52.1+ds-1build1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libpangoft2-1.0-0-1.52.1+ds-1build1.tar.gz",
+  "size": 12451839,
+  "sha256": "0addfacb9e321e262a717f800a0aec941a45a39f4b7d4886968323f52ce4b555",
+  "depends": []
+}

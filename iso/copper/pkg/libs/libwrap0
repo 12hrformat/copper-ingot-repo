@@ -1,0 +1,9 @@
+{
+  "name": "libwrap0",
+  "version": "7.6.q-33",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libwrap0-7.6.q-33.tar.gz",
+  "size": 5366690,
+  "sha256": "3265a8d7e071685ded85e9f99ee5f6bafe376d5a9ba97df21c55505caaf9eef1",
+  "depends": []
+}

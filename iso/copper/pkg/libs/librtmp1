@@ -1,0 +1,9 @@
+{
+  "name": "librtmp1",
+  "version": "2.4+20151223.gitfa8646d.1-2build7",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/librtmp1-2.4+20151223.gitfa8646d.1-2build7.tar.gz",
+  "size": 8458026,
+  "sha256": "a8b1c041ed13b1599eb277b702b3c6eb42a935271c2cbbf7b0b8fd43240c523a",
+  "depends": []
+}

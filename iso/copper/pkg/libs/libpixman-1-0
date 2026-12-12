@@ -1,0 +1,9 @@
+{
+  "name": "libpixman-1-0",
+  "version": "0.42.2-1build1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libpixman-1-0-0.42.2-1build1.tar.gz",
+  "size": 5633694,
+  "sha256": "6cb53e97a7792d261ba4b40c2e5baead23df7fcede4bc21693968b39940ba091",
+  "depends": []
+}

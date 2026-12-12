@@ -1,0 +1,9 @@
+{
+  "name": "libusb-1.0-0",
+  "version": "2:1.0.27-1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libusb-1.0-0-2_1.0.27-1.tar.gz",
+  "size": 5592676,
+  "sha256": "26ad916832f46429e291b3799e84f20b1780aa2060c04ebf599c171f7bc4dc3b",
+  "depends": []
+}

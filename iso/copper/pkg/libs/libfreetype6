@@ -1,0 +1,9 @@
+{
+  "name": "libfreetype6",
+  "version": "2.13.2+dfsg-1ubuntu0.2",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libfreetype6-2.13.2+dfsg-1ubuntu0.2.tar.gz",
+  "size": 6430782,
+  "sha256": "d3ceea6c68efeb83250cce718a2930fe53a01fc9438596c7caea58efa43b2a50",
+  "depends": []
+}

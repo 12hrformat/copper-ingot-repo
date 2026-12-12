@@ -1,0 +1,9 @@
+{
+  "name": "libharfbuzz0b",
+  "version": "8.3.0-2ubuntu0.1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libharfbuzz0b-8.3.0-2ubuntu0.1.tar.gz",
+  "size": 9445835,
+  "sha256": "d561df07cca291bc0da2e4d3be4c1f84e2f2dc7e6c8637082fa165b6b452d15f",
+  "depends": []
+}

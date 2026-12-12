@@ -1,0 +1,9 @@
+{
+  "name": "pinentry-curses",
+  "version": "1.2.1-3ubuntu5",
+  "category": "tools",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/pinentry-curses-1.2.1-3ubuntu5.tar.gz",
+  "size": 5752507,
+  "sha256": "6f48b7c7fd488eeedaebae1ac43ea89f468e892a86d885090f58b6676e9e6ff4",
+  "depends": []
+}

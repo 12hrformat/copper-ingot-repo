@@ -1,0 +1,9 @@
+{
+  "name": "libgdk-pixbuf2.0-common",
+  "version": "2.42.10+dfsg-3ubuntu3.3",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libgdk-pixbuf2.0-common-2.42.10+dfsg-3ubuntu3.3.tar.gz",
+  "size": 7985,
+  "sha256": "bc62f53286caf84fb9c2b1f1409a270d30288895675e9470c696e36401464cfa",
+  "depends": []
+}

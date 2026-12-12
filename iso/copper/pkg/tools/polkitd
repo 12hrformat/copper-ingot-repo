@@ -1,0 +1,9 @@
+{
+  "name": "polkitd",
+  "version": "124-2ubuntu1.24.04.4",
+  "category": "tools",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/polkitd-124-2ubuntu1.24.04.4.tar.gz",
+  "size": 27193153,
+  "sha256": "c20b90135e349d7caafc8e506c7047f4818e1db3ae669c6d02c579b2176b5339",
+  "depends": []
+}

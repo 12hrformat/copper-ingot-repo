@@ -1,0 +1,9 @@
+{
+  "name": "libduktape207",
+  "version": "2.7.0+tests-0ubuntu3",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libduktape207-2.7.0+tests-0ubuntu3.tar.gz",
+  "size": 5471121,
+  "sha256": "f6d4fdd7a28bb0a50a91c88da85c34c573fd16128e11dcdc38d5fde5dd31841b",
+  "depends": []
+}

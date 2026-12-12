@@ -1,0 +1,9 @@
+{
+  "name": "libtiff6",
+  "version": "4.5.1+git230720-4ubuntu2.7",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libtiff6-4.5.1+git230720-4ubuntu2.7.tar.gz",
+  "size": 7721431,
+  "sha256": "591a0879281e976db6f4d55f8664db98a49fa2b468f38d5e2a00fd348c2d957b",
+  "depends": []
+}

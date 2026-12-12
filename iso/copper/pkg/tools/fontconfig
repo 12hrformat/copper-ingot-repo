@@ -1,0 +1,9 @@
+{
+  "name": "fontconfig",
+  "version": "2.15.0-1.1ubuntu2",
+  "category": "tools",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/fontconfig-2.15.0-1.1ubuntu2.tar.gz",
+  "size": 8898679,
+  "sha256": "2b37201f22ed8f229acf7b9b89e7de0fdb3a11b2599b6f29637eee2ed4966b9c",
+  "depends": []
+}

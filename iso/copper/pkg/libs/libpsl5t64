@@ -1,0 +1,9 @@
+{
+  "name": "libpsl5t64",
+  "version": "0.21.2-1.1build1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libpsl5t64-0.21.2-1.1build1.tar.gz",
+  "size": 6140503,
+  "sha256": "3ad3809de74dc28ae81cfcbf83c5f20b625c48c39c66f2d4752dc958f9d0f03e",
+  "depends": []
+}

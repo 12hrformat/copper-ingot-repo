@@ -1,0 +1,9 @@
+{
+  "name": "gettext-base",
+  "version": "0.21-14ubuntu2",
+  "category": "tools",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/gettext-base-0.21-14ubuntu2.tar.gz",
+  "size": 5373082,
+  "sha256": "6fb860ec97052ebb0d69e31ef49962f4dca7eacfd8bd008a0419b138cbc6e224",
+  "depends": []
+}

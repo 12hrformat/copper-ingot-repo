@@ -1,0 +1,9 @@
+{
+  "name": "sgml-base",
+  "version": "1.31",
+  "category": "tools",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/sgml-base-1.31.tar.gz",
+  "size": 8768784,
+  "sha256": "b6f4693e599eaa1509f1d3a602bd2f842517c0d7e0b7fb4c88fe3856cb2d4bc6",
+  "depends": []
+}

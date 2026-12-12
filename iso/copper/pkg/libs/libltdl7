@@ -1,0 +1,9 @@
+{
+  "name": "libltdl7",
+  "version": "2.4.7-7build1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libltdl7-2.4.7-7build1.tar.gz",
+  "size": 5359566,
+  "sha256": "ee9e08a33f8ea4d5f23a979a8a6f9b7ad4222d2452107f8dc858335400e69375",
+  "depends": []
+}

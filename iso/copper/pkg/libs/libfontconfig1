@@ -1,0 +1,9 @@
+{
+  "name": "libfontconfig1",
+  "version": "2.15.0-1.1ubuntu2",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libfontconfig1-2.15.0-1.1ubuntu2.tar.gz",
+  "size": 8712315,
+  "sha256": "ced2ea8c2c1c1214d6bde3051d88461db4822d517e58926ff5be533c030e2471",
+  "depends": []
+}

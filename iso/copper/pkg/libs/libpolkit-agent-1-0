@@ -1,0 +1,9 @@
+{
+  "name": "libpolkit-agent-1-0",
+  "version": "124-2ubuntu1.24.04.4",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libpolkit-agent-1-0-124-2ubuntu1.24.04.4.tar.gz",
+  "size": 9576827,
+  "sha256": "500f5b424471d014a68524b13f3f5723ccf0da315810b9e9113eea77229b2cbc",
+  "depends": []
+}

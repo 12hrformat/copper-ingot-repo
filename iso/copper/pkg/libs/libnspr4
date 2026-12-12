@@ -1,0 +1,9 @@
+{
+  "name": "libnspr4",
+  "version": "2:4.35-1.1build1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libnspr4-2_4.35-1.1build1.tar.gz",
+  "size": 5444184,
+  "sha256": "382554b3aaf4d27c25d61ddd5fb1f13dc31118e173e5f9e3893375fe5c9bb097",
+  "depends": []
+}

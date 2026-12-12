@@ -1,0 +1,9 @@
+{
+  "name": "libx11-6",
+  "version": "2:1.8.7-1ubuntu0.1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libx11-6-2_1.8.7-1ubuntu0.1.tar.gz",
+  "size": 6391960,
+  "sha256": "6f7dc33dcec316b7f941f33390fe4b9457494fdd5466eecd55d2be8acbd20da0",
+  "depends": []
+}

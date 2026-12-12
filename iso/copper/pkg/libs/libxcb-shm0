@@ -1,0 +1,9 @@
+{
+  "name": "libxcb-shm0",
+  "version": "1.15-1ubuntu2",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libxcb-shm0-1.15-1ubuntu2.tar.gz",
+  "size": 5454368,
+  "sha256": "dab0c4f3a7efb6336cfabeff0bb384a812df9c1b1eaf896e88b063f8453327b6",
+  "depends": []
+}

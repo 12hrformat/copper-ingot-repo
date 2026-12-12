@@ -1,0 +1,9 @@
+{
+  "name": "libjbig0",
+  "version": "2.1-6.1ubuntu2",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libjbig0-2.1-6.1ubuntu2.tar.gz",
+  "size": 5348718,
+  "sha256": "7c7bcf678e83ea7190da41ea2490562d1862a21a0b9ed81ef4309d88e95ec292",
+  "depends": []
+}

@@ -1,0 +1,9 @@
+{
+  "name": "dmidecode",
+  "version": "3.5-3ubuntu0.2",
+  "category": "tools",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/dmidecode-3.5-3ubuntu0.2.tar.gz",
+  "size": 5400164,
+  "sha256": "dbed874fd603c7b373319e39c54c4f0f49c62c5b40299d22d7244e383d5c0d82",
+  "depends": []
+}

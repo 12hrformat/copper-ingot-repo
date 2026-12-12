@@ -1,0 +1,9 @@
+{
+  "name": "libpangocairo-1.0-0",
+  "version": "1.52.1+ds-1build1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libpangocairo-1.0-0-1.52.1+ds-1build1.tar.gz",
+  "size": 14568487,
+  "sha256": "483c39342fc7dd9b19d6e773b4fa8663de84633306b7e351edfb383cd4134d14",
+  "depends": []
+}
