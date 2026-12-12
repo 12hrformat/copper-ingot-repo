@@ -46,6 +46,7 @@
   "hyperfine": "tools",
   "hyprland": "desktop",
   "hyprland-def-config": "desktop",
+  "hyprland-runtime-libs": "libs",
   "ifupdown": "tools",
   "iperf3": "network",
   "iproute2": "network",

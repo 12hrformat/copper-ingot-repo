@@ -1,0 +1,9 @@
+{
+  "name": "hyprland-runtime-libs",
+  "version": "1.0",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/hyprland-runtime-libs-1.0.tar.gz",
+  "size": 696302,
+  "sha256": "b2d2468bfa8a559d7b7d53e59e4c01d96039290276f97b3f13a4ab9c89ef0c45",
+  "depends": []
+}
