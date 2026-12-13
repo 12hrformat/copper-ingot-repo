@@ -1,9 +1,9 @@
 {
   "name": "hyprland-def-config",
-  "version": "1.2",
+  "version": "1.4",
   "category": "desktop",
-  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/hyprland-def-config-1.2.tar.gz",
-  "size": 343916,
-  "sha256": "79f43791ff7cc624a447dea4c29c364d5789a9693542311d55a8144d2ccdf9aa",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/hyprland-def-config-1.4.tar.gz",
+  "size": 332932,
+  "sha256": "cbbd8e222aa18f21f984f3aaf2e5ce97c1b9d2d52e5c9290020de90f45759f7a",
   "depends": []
 }

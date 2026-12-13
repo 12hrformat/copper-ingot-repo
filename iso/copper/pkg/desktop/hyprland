@@ -1,9 +1,9 @@
 {
   "name": "hyprland",
-  "version": "1.2",
+  "version": "0.57.2-1ppa3",
   "category": "desktop",
-  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/hyprland-1.0.tar.gz",
-  "size": 278,
-  "sha256": "453620e3fb21637c5b0e6fe62ed82fcda17594d84bc04300784f0cacab024110",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/hyprland-0.57.2-1ppa3.tar.gz",
+  "size": 12681488,
+  "sha256": "0b39b4b85eaee15e90360d2989711abc83ea91a26b6d6d69894ca93a10abc252",
   "depends": ["hyprland-def-config", "libinput10", "libxkbcommon0", "libwacom9"]
 }
