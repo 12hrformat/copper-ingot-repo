@@ -1,9 +1,9 @@
 {
   "name": "copperinstaller",
-  "version": "1.0",
+  "version": "1.1.0-1",
   "category": "tools",
-  "url": "https://12hrformat.github.io/copper-ingot-repo/copperinstaller-1.0-1.tar.gz",
-  "size": 9915,
-  "sha256": "388727ed1d52a7d5dddc740b921f4a5ed3df59aadf1cd60bffa5f8650e764105",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/copperinstaller-1.1.0-1-a1/copperinstaller-1.1.0-1.tar.gz",
+  "size": 7023,
+  "sha256": "10d1c519fa2e43533a4cd3b4ce8227d08686172f3afb7ddfadb4540b566cd320",
   "depends": []
 }
