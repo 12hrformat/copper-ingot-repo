@@ -1,0 +1,9 @@
+{
+  "name": "libre2-10",
+  "version": "20230301-3build1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libre2-10-20230301-3build1.tar.gz",
+  "size": 184841,
+  "sha256": "bbcbb3a0739d93fddb492ba656da4caee07e7a5a8e67cfa65405fa76bdb675d9",
+  "depends": []
+}

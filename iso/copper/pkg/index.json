@@ -123,6 +123,7 @@
   "libpolkit-agent-1-0": "libs",
   "libpolkit-gobject-1-0": "libs",
   "libpsl5t64": "libs",
+  "libre2-10": "libs",
   "libreadline8t64": "libs",
   "librtmp1": "libs",
   "libsasl2-2": "libs",
