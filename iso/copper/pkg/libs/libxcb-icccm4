@@ -1,0 +1,9 @@
+{
+  "name": "libxcb-icccm4",
+  "version": "0.4.1-1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libxcb-icccm4-0.4.1-1.tar.gz",
+  "size": 10258,
+  "sha256": "558132c241eb87ee6688cbf2824a1f0f8805dc856d6a0912d147aa77b9d84790",
+  "depends": ["libxcb1"]
+}

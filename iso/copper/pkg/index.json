@@ -138,6 +138,7 @@
   "libx11-data": "desktop",
   "libx11-xcb1": "libs",
   "libxau6": "libs",
+  "libxcb-icccm4": "libs",
   "libxcb-render0": "libs",
   "libxcb-shm0": "libs",
   "libxcb1": "libs",
