@@ -90,6 +90,7 @@
   "libgdk-pixbuf-2.0-0": "libs",
   "libgdk-pixbuf2.0-common": "libs",
   "libgif7": "libs",
+  "libglib2.0-0t64": "libs",
   "libgomp1": "libs",
   "libgraphite2-3": "libs",
   "libgstreamer1.0-0": "libs",
