@@ -133,6 +133,7 @@
   "libuchardet0": "libs",
   "libusb-1.0-0": "libs",
   "libwacom9": "libs",
+  "libwayland-client0": "libs",
   "libwayland-server0": "libs",
   "libwebp7": "libs",
   "libwrap0": "libs",
