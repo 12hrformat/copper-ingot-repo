@@ -1,0 +1,9 @@
+{
+  "name": "libmagic-mgc",
+  "version": "5.45-3build1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libmagic-mgc-5.45-3build1.tar.gz",
+  "size": 447852,
+  "sha256": "a1693102b6a704eb0b615c72f58cf6758cbd6a81226846a56cde59b75ca64cc3",
+  "depends": []
+}

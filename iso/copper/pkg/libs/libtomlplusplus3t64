@@ -1,0 +1,9 @@
+{
+  "name": "libtomlplusplus3t64",
+  "version": "3.4.0_ds-0.2build1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libtomlplusplus3t64-3.4.0_ds-0.2build1.tar.gz",
+  "size": 89088,
+  "sha256": "24174d595ad580cc85dac945a99168b1d617263add78821a785c40708a4f9b84",
+  "depends": []
+}

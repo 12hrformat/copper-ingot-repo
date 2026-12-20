@@ -1,0 +1,9 @@
+{
+  "name": "libudis86-0",
+  "version": "1.7.2_git20221013.5336633-2",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libudis86-0-1.7.2_git20221013.5336633-2.tar.gz",
+  "size": 74756,
+  "sha256": "6319e25fb8b19634b3c02d296ea140d0f194feea282bf51bd75633ada3d13286",
+  "depends": []
+}

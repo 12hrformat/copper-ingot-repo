@@ -1,0 +1,9 @@
+{
+  "name": "libzip4t64",
+  "version": "1.7.3-1.1ubuntu2",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libzip4t64-1.7.3-1.1ubuntu2.tar.gz",
+  "size": 56019,
+  "sha256": "29ee1d5d8385eea8ad622e10eb21f8d3963f8cab7189cd41709f27ba25d00bf5",
+  "depends": ["libbz2-1.0", "libssl3t64", "zlib1g"]
+}

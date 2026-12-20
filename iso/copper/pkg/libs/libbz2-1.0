@@ -1,0 +1,9 @@
+{
+  "name": "libbz2-1.0",
+  "version": "1.0.8-5.1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libbz2-1.0-1.0.8-5.1.tar.gz",
+  "size": 35143,
+  "sha256": "bbcbd1cfafe95a4e38d14c6d8d40db8751d7db1f23acec11b25f5c310ca2faa7",
+  "depends": []
+}

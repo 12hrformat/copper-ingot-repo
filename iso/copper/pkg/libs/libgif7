@@ -1,0 +1,9 @@
+{
+  "name": "libgif7",
+  "version": "5.2.2-1ubuntu1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libgif7-5.2.2-1ubuntu1.tar.gz",
+  "size": 35761,
+  "sha256": "942aece0e825a58a255b1f86852a6ed5ec9c88a74e61f418eae37aec7bccceb6",
+  "depends": []
+}

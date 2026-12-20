@@ -1,0 +1,9 @@
+{
+  "name": "libhyprlang2",
+  "version": "0.6.8-4bpo13-2",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libhyprlang2-0.6.8-4bpo13-2.tar.gz",
+  "size": 106697,
+  "sha256": "4eb00a06c2bede70e64ee55b7661b755b75e1a2d60d978976f12374625635988",
+  "depends": ["libhyprutils13"]
+}
