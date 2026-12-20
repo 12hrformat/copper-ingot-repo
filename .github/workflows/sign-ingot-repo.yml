@@ -1,0 +1,43 @@
+name: Sign and publish Ingot repository
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: copper-ingot-pages
+  cancel-in-progress: false
+
+jobs:
+  sign-and-deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Regenerate and validate package index
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/index.py
+          python3 tools/index.py --check
+
+      - name: Sign Ingot metadata
+        id: sign
+        shell: bash
