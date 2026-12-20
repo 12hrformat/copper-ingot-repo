@@ -1,0 +1,9 @@
+{
+  "name": "libaquamarine15",
+  "version": "0.16.0-3bpo13-1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libaquamarine15-0.16.0-3bpo13-1.tar.gz",
+  "size": 547789,
+  "sha256": "2271a2fb66eb1552a551ded8b4b0a5ff24b6649c0f8d9195f902c7e728110da5",
+  "depends": ["libdisplay-info2", "libdrm2", "libhyprutils13", "libinput10", "libpixman-1-0", "libseat1", "libwayland-client0"]
+}

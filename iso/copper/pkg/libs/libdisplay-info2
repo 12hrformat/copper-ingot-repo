@@ -1,0 +1,9 @@
+{
+  "name": "libdisplay-info2",
+  "version": "0.2.0-2",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libdisplay-info2-0.2.0-2.tar.gz",
+  "size": 85480,
+  "sha256": "481991d348afb20b00664713d25e3324fc30f0395c06e969f23f7eea2da2c6f1",
+  "depends": []
+}

@@ -1,0 +1,9 @@
+{
+  "name": "libhyprutils13",
+  "version": "0.14.5",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libhyprutils13-0.14.5.tar.gz",
+  "size": 262276,
+  "sha256": "3147450eb901d2c79affd0b37039726363dc38a62aaaafe8299b1fb2d0804561",
+  "depends": ["libpixman-1-0"]
+}
