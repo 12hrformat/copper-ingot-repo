@@ -1,0 +1,9 @@
+{
+  "name": "gnome-text-editor",
+  "version": "46.1-1",
+  "category": "desktop",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/gnome-text-editor-46.1-1.tar.gz",
+  "size": 231106,
+  "sha256": "bf687fb43b9a70d10f6c5dee44232604d353c24e7b71fb1ea2709c86cf69f509",
+  "depends": ["ml4w-desktop-runtime"]
+}

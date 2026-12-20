@@ -1,0 +1,9 @@
+{
+  "name": "bluez",
+  "version": "5.72-0ubuntu5",
+  "category": "desktop",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/bluez-5.72-0ubuntu5.tar.gz",
+  "size": 1759888,
+  "sha256": "50cb42b42983f9a29ff4e4f85ed564d41eec5598398ecb18888d20ac73d2a303",
+  "depends": ["ml4w-desktop-runtime", "ml4w-extra-runtime"]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "ml4w-extra-runtime",
+  "version": "noble-1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/ml4w-extra-runtime-noble-1.tar.gz",
+  "size": 63103704,
+  "sha256": "315941041f9c525f4bdfbeb39bf2d99f2d8f7ad91b118dd3acea1f93555520e8",
+  "depends": []
+}

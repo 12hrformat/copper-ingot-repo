@@ -1,0 +1,9 @@
+{
+  "name": "walker",
+  "version": "2.17.2",
+  "category": "desktop",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/walker-2.17.2.tar.gz",
+  "size": 2773547,
+  "sha256": "6835b6fe8f0c61ac553fc98ceea77406e221625a83422d4876fa87a9abfdf06b",
+  "depends": ["elephant", "libgtk4-layer-shell0", "ml4w-desktop-runtime"]
+}

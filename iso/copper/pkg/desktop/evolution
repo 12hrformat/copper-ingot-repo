@@ -1,0 +1,9 @@
+{
+  "name": "evolution",
+  "version": "3.52.0-1build2",
+  "category": "desktop",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/evolution-3.52.0-1build2.tar.gz",
+  "size": 313816,
+  "sha256": "43472f6d2d071d451a0b771aef666f8d3eea121ed15c6b1ebbf6c3fcfb1b8f73",
+  "depends": ["ml4w-desktop-runtime", "ml4w-extra-runtime"]
+}

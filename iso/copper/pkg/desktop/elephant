@@ -1,0 +1,9 @@
+{
+  "name": "elephant",
+  "version": "2.22.1",
+  "category": "desktop",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/elephant-2.22.1.tar.gz",
+  "size": 54834768,
+  "sha256": "111cbf0e90315f470b814c6e7ebc3422fe1d229532e0c1f97ff865c3ab1355cf",
+  "depends": ["ml4w-desktop-runtime"]
+}

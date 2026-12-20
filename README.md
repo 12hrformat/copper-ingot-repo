@@ -2,6 +2,8 @@
 
 the package repos
 
+[ML4W desktop payloads](tools/ml4w-desktop.md) documents the Hyprland application dependencies.
+
 Default repo URL (used by ingot unless `INGOT_REPO` or `/etc/ingot.conf`
 overrides it):
 

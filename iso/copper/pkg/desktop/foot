@@ -1,0 +1,9 @@
+{
+  "name": "foot",
+  "version": "1.16.2-2build1",
+  "category": "desktop",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/foot-1.16.2-2build1.tar.gz",
+  "size": 249153,
+  "sha256": "43574f9fc3c661c53fe47a5b7c0ff669f721731f2bb95c738b1a98592b1874ad",
+  "depends": ["ml4w-desktop-runtime"]
+}

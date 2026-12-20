@@ -1,0 +1,9 @@
+{
+  "name": "ml4w-desktop-runtime",
+  "version": "noble-1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/ml4w-desktop-runtime-noble-1.tar.gz",
+  "size": 30604116,
+  "sha256": "182ccd4365d2b1f61dfabb9d8ba11b6a41bd63efc8e5326842c0a7c4fe3c2c09",
+  "depends": []
+}

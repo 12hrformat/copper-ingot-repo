@@ -1,0 +1,9 @@
+{
+  "name": "gnome-calculator",
+  "version": "1:46.0-1ubuntu1",
+  "category": "desktop",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/gnome-calculator-1_46.0-1ubuntu1.tar.gz",
+  "size": 630361,
+  "sha256": "6668ffb4baf0a1ea74d3b3c2df798e2d3374061e26da2da61f48b7e547435ab5",
+  "depends": ["ml4w-desktop-runtime"]
+}

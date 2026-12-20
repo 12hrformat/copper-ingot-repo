@@ -1,0 +1,9 @@
+{
+  "name": "rofi",
+  "version": "1.7.5-0.1build2",
+  "category": "desktop",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/rofi-1.7.5-0.1build2.tar.gz",
+  "size": 592855,
+  "sha256": "e6ed00144365e61b7ec07232a0c2e4afa43fd78484693df175ff19607f3757d5",
+  "depends": ["ml4w-desktop-runtime"]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "waybar",
+  "version": "0.9.24-1build3",
+  "category": "desktop",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/waybar-0.9.24-1build3.tar.gz",
+  "size": 795912,
+  "sha256": "7b6e5523ab3896b097b69261661f4609531f1d457a5b44f0b070964b5044704e",
+  "depends": ["ml4w-desktop-runtime"]
+}

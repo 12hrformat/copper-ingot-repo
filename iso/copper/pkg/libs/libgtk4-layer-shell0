@@ -1,0 +1,9 @@
+{
+  "name": "libgtk4-layer-shell0",
+  "version": "1.3.0-1+b1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libgtk4-layer-shell0-1.3.0-1+b1.tar.gz",
+  "size": 27323,
+  "sha256": "a8e8d14ac3badca196bcd9542a601c8ca750c691d252699ed0b76cb6b1cba4a6",
+  "depends": ["ml4w-desktop-runtime"]
+}

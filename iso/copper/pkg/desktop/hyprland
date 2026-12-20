@@ -5,5 +5,5 @@
   "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/hyprland-0.57.2-1ppa3.tar.gz",
   "size": 12681488,
   "sha256": "0b39b4b85eaee15e90360d2989711abc83ea91a26b6d6d69894ca93a10abc252",
-  "depends": ["hyprland-def-config", "libinput10", "libxkbcommon0", "libwacom9", "libxcb-icccm4", "libxcb-composite0", "libxcb-res0", "libxcb-xfixes0", "libxcb-errors0", "libwayland-server0", "libaquamarine15", "libre2-10", "libmuparser2v5", "libudis86-0", "libhyprlang2", "libzip4t64", "libtomlplusplus3t64", "libgif7", "libmagic1t64", "hyprland-guiutils", "libhyprwire3", "libhyprcursor1", "libhyprgraphics7", "libcanberra0t64", "liblua5.4-0"]
+  "depends": ["hyprland-def-config", "libinput10", "libxkbcommon0", "libwacom9", "libxcb-icccm4", "libxcb-composite0", "libxcb-res0", "libxcb-xfixes0", "libxcb-errors0", "libwayland-server0", "libaquamarine15", "libre2-10", "libmuparser2v5", "libudis86-0", "libhyprlang2", "libzip4t64", "libtomlplusplus3t64", "libgif7", "libmagic1t64", "hyprland-guiutils", "libhyprwire3", "libhyprcursor1", "libhyprgraphics7", "libcanberra0t64", "liblua5.4-0", "walker", "rofi", "waybar", "foot", "nautilus", "gnome-calculator", "gnome-text-editor", "blueman", "btop", "evolution", "cava"]
 }

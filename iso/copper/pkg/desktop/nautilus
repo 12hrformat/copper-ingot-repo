@@ -1,0 +1,9 @@
+{
+  "name": "nautilus",
+  "version": "1:46.0-0ubuntu2",
+  "category": "desktop",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/nautilus-1_46.0-0ubuntu2.tar.gz",
+  "size": 588585,
+  "sha256": "fbc0edd5831955eedb64263393527e2a7139f4c3899f55eaeb83b99dcde91a6c",
+  "depends": ["ml4w-desktop-runtime"]
+}
