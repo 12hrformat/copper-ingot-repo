@@ -1,0 +1,9 @@
+{
+  "name": "libmuparser2v5",
+  "version": "2.3.3-0.1build1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libmuparser2v5-2.3.3-0.1build1.tar.gz",
+  "size": 158769,
+  "sha256": "af42b4c69299f8a19745a5179169cec62f1bbd2e36d8d572e3c1ef32fb18759c",
+  "depends": ["libgomp1"]
+}

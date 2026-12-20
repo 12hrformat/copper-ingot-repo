@@ -101,6 +101,7 @@
   "liblmdb0": "libs",
   "libltdl7": "libs",
   "liblzma5": "libs",
+  "libmuparser2v5": "libs",
   "libncurses6": "libs",
   "libnghttp2-14": "libs",
   "libnl-3-200": "libs",
