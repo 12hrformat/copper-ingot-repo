@@ -1,3 +1,4 @@
+
 name: Sign and publish Ingot repository
 
 on:
@@ -26,7 +27,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-      
+
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
@@ -47,8 +48,7 @@ jobs:
           set -euo pipefail
 
           if [[ -z "${INGOT_SIGNING_PRIVATE_KEY:-}" ]]; then
-            echo "ERROR: repository secret INGOT_SIGNING_PRIVATE_KEY is missing." >&2
-            echo "Add the PEM private key matching Ingot's embedded trusted public key." >&2
+            echo "ERROR: INGOT_SIGNING_PRIVATE_KEY is missing." >&2
             exit 1
           fi
 
@@ -59,20 +59,17 @@ jobs:
 
           printf '%s\n' "$INGOT_SIGNING_PRIVATE_KEY" > "$key_file"
           chmod 600 "$key_file"
-          # Reject malformed keys before touching published metadata.
+
           openssl pkey -in "$key_file" -check -noout >/dev/null
           openssl pkey -in "$key_file" -pubout -out "$pub_file"
 
-          # Pin the key to the RSA public key currently embedded in
-          # 12hrformat/copper's Ingot script (DER SubjectPublicKeyInfo SHA-256).
           expected_fingerprint="77661adcd53be9e8eb181a48c06c2be120b92b0f212b83a4f952dd43964aabee"
           actual_fingerprint="$(openssl pkey -pubin -in "$pub_file" -outform DER | sha256sum | awk '{print $1}')"
 
           if [[ "$actual_fingerprint" != "$expected_fingerprint" ]]; then
-            echo "ERROR: signing key does not match the public key currently trusted by Ingot." >&2
-            echo "Expected fingerprint: $expected_fingerprint" >&2
-            echo "Actual fingerprint:   $actual_fingerprint" >&2
-            echo "Do not publish signatures from an untrusted key. Complete a key rotation in Ingot first." >&2
+            echo "ERROR: signing key does not match Ingot's trusted key." >&2
+            echo "Expected: $expected_fingerprint" >&2
+            echo "Actual:   $actual_fingerprint" >&2
             exit 1
           fi
 
@@ -85,7 +82,6 @@ jobs:
               -out "$signature_file" \
               "$metadata_file"
 
-            # Verify every signature before it can enter the Pages artifact.
             openssl dgst -sha256 \
               -verify "$pub_file" \
               -signature "$signature_file" \
@@ -96,16 +92,14 @@ jobs:
 
           package_root="iso/copper/pkg"
           index_file="$package_root/index.json"
+
           if [[ ! -s "$index_file" ]]; then
-            echo "ERROR: $index_file is missing or empty." >&2
+            echo "ERROR: index.json is missing or empty." >&2
             exit 1
           fi
 
           sign_and_verify "$index_file"
 
-          # Package pages are extensionless files directly inside category
-          # directories: iso/copper/pkg/<category>/<package>.
-          # Do not sign existing .sig files or recurse into nested directories.
           mapfile -d '' -t package_pages < <(
             find "$package_root" \
               -mindepth 2 -maxdepth 2 \
@@ -114,7 +108,7 @@ jobs:
           )
 
           if [[ "${#package_pages[@]}" -eq 0 ]]; then
-            echo "ERROR: no package metadata pages were found." >&2
+            echo "ERROR: no package metadata pages found." >&2
             exit 1
           fi
 
@@ -123,24 +117,22 @@ jobs:
           done
 
           echo "public_key_file=$pub_file" >> "$GITHUB_OUTPUT"
+
           {
             echo "## Ingot metadata signatures"
-            echo "- Index: signed and locally verified"
-            echo "- Package pages: ${#package_pages[@]} signed and locally verified"
+            echo "- Index: signed and verified"
+            echo "- Package pages: ${#package_pages[@]}"
             echo "- Algorithm: RSA-SHA256"
-            echo "- Trusted public-key fingerprint: $actual_fingerprint"
+            echo "- Fingerprint: $actual_fingerprint"
           } >> "$GITHUB_STEP_SUMMARY"
 
-          - name: Prepare GitHub Pages artifact
+      - name: Prepare GitHub Pages artifact
         shell: bash
         run: |
           set -euo pipefail
           pages_dir="$RUNNER_TEMP/ingot-pages"
           mkdir -p "$pages_dir"
 
-          # Keep the existing root-based Pages content, including .nojekyll,
-          # plus the newly generated detached signature files. Do not publish
-          # the Git database or workflow definitions.
           rsync -a \
             --exclude='.git/' \
             --exclude='.github/' \
@@ -155,7 +147,7 @@ jobs:
           path: ${{ runner.temp }}/ingot-pages
           include-hidden-files: true
 
-       - name: Deploy GitHub Pages
+      - name: Deploy GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
 
@@ -176,6 +168,7 @@ jobs:
             curl --fail --silent --show-error --location \
               --retry 8 --retry-all-errors --retry-delay 3 --max-time 30 \
               "$base_url/$relative_path" -o "$data_file"
+
             curl --fail --silent --show-error --location \
               --retry 8 --retry-all-errors --retry-delay 3 --max-time 30 \
               "$base_url/$relative_path.sig" -o "$signature_file"
@@ -190,4 +183,3 @@ jobs:
 
           verify_remote_signature "iso/copper/pkg/index.json"
           verify_remote_signature "iso/copper/pkg/tools/figlet"
-
