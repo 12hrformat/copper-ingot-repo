@@ -1,0 +1,9 @@
+{
+  "name": "libhyprcursor1",
+  "version": "0.1.14-1ppa1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libhyprcursor1-0.1.14-1ppa1.tar.gz",
+  "size": 284998,
+  "sha256": "8646d33f11eca35d0b96691c56bd39484068f53ad7f83704cbff9dc8afb774ad",
+  "depends": ["libhyprlang2", "libtomlplusplus3t64", "libzip4t64"]
+}

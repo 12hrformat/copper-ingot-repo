@@ -1,0 +1,9 @@
+{
+  "name": "libhyprgraphics7",
+  "version": "0.8.0-1ppa1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libhyprgraphics7-0.8.0-1ppa1.tar.gz",
+  "size": 126677,
+  "sha256": "e344c619e988368f263ed961f5a32cd8b7d72d27ab7ac52b583e044fee68b787",
+  "depends": ["libgif7", "libhyprutils13", "libjxl0.11", "libmagic1t64", "libcairo2", "libpango-1.0-0", "libpangocairo-1.0-0", "libpng16-16t64", "libwebp7"]
+}

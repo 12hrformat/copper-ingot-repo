@@ -1,0 +1,9 @@
+{
+  "name": "hyprland-guiutils",
+  "version": "0.2.2-1ppa4",
+  "category": "desktop",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/hyprland-guiutils-0.2.2-1ppa4.tar.gz",
+  "size": 364634,
+  "sha256": "98a8e961e62e3af2eac7909e05c5ed5905b8aa4d4207c6be9d062f8e254cc74d",
+  "depends": ["libhyprtoolkit8", "libhyprutils13"]
+}

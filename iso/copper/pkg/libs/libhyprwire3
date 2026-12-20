@@ -1,0 +1,9 @@
+{
+  "name": "libhyprwire3",
+  "version": "0.3.1-1ppa4",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libhyprwire3-0.3.1-1ppa4.tar.gz",
+  "size": 164291,
+  "sha256": "181661b86be7e6b6d50e5778c7b5e0a9cbc3d202ae0314e77b8153489977a758",
+  "depends": ["libffi8", "libhyprutils13"]
+}

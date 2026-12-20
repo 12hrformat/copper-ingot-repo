@@ -1,0 +1,9 @@
+{
+  "name": "liblua5.4-0",
+  "version": "5.4.6-3build2",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/liblua5.4-0-5.4.6-3build2.tar.gz",
+  "size": 249449,
+  "sha256": "fadb3628f55379ed3970368f296ad40f1446c114c3eb23369076eb84a8cb4a71",
+  "depends": []
+}

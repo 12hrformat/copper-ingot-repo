@@ -1,0 +1,9 @@
+{
+  "name": "libtdb1",
+  "version": "1.4.10-1build1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libtdb1-1.4.10-1build1.tar.gz",
+  "size": 48163,
+  "sha256": "3068eaf84ea908fe98124442b2898724ec9e6bf13fa6941fe33595e9e2940951",
+  "depends": []
+}

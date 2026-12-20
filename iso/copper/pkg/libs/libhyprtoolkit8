@@ -1,0 +1,9 @@
+{
+  "name": "libhyprtoolkit8",
+  "version": "0.8.0-1ppa1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libhyprtoolkit8-0.8.0-1ppa1.tar.gz",
+  "size": 854713,
+  "sha256": "5ec1712c38211cc009d1a0b9f6c4f9565882f58d0611607c9abf7396622c5d44",
+  "depends": ["libabsl20220623t64", "libaquamarine15", "libhyprgraphics7", "libhyprlang2", "libhyprutils13", "libiniparser1", "libwayland-client0"]
+}

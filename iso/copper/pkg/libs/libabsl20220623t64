@@ -1,0 +1,9 @@
+{
+  "name": "libabsl20220623t64",
+  "version": "20220623.1-3.1ubuntu3",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libabsl20220623t64-20220623.1-3.1ubuntu3.tar.gz",
+  "size": 543503,
+  "sha256": "01adeeee4ace323b15fde5f8db61858802bf3ab98365af713f7295572127eb09",
+  "depends": []
+}
