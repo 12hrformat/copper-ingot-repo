@@ -1,0 +1,9 @@
+{
+  "name": "libxcb-xfixes0",
+  "version": "1.15-1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libxcb-xfixes0-1.15-1.tar.gz",
+  "size": 9471,
+  "sha256": "98bb907153b552f469e9c78ff600acad5307b81cd1e7c6874f15433e7c6ae643",
+  "depends": ["libxcb1"]
+}

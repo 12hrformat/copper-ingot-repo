@@ -1,0 +1,9 @@
+{
+  "name": "libxcb-errors0",
+  "version": "1.0.1-4b2",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libxcb-errors0-1.0.1-4b2.tar.gz",
+  "size": 18677,
+  "sha256": "03fbb128fcced1bbb24efa7d4f7a2035bc76a57582d412ce09a485130c5e9d9d",
+  "depends": ["libxcb1"]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "libffi8",
+  "version": "3.4.6-1",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libffi8-3.4.6-1.tar.gz",
+  "size": 24875,
+  "sha256": "f146c3cda890e4508e00c73e6d64c46ea14cb4b8b2013f746881ebf4a95b8398",
+  "depends": []
+}
