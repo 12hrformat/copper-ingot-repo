@@ -5,5 +5,5 @@
   "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/cava-0.7.4-1copper1.tar.gz",
   "size": 91965,
   "sha256": "15035c9013b5912ec7947ab862e499d36966f75f237312fd5dbaa7cdad790f87",
-  "depends": []
+  "depends": ["libfftw3-double3"]
 }

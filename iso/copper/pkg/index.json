@@ -83,6 +83,7 @@
   "libduktape207": "libs",
   "libedit2": "libs",
   "libffi8": "libs",
+  "libfftw3-double3": "libs",
   "libfontconfig1": "libs",
   "libfreetype6": "libs",
   "libfuse2t64": "libs",

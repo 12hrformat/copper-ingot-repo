@@ -1,0 +1,9 @@
+{
+  "name": "libfftw3-double3",
+  "version": "3.3.10-1ubuntu3",
+  "category": "libs",
+  "url": "https://github.com/12hrformat/copper-ingot-repo/releases/download/payloads-v1/libfftw3-double3-3.3.10-1ubuntu3.tar.gz",
+  "size": 977634,
+  "sha256": "b4def02b35629b4b7d807117a50100b8354185e4285d59586736b63959adec38",
+  "depends": ["libgomp1"]
+}
